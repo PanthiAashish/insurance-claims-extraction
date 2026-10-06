@@ -1,0 +1,6 @@
+-r requirements.txt
+transformers==4.57.5
+accelerate==1.12.0
+bitsandbytes==0.49.0
+# Colab supplies the CUDA-enabled PyTorch build. Its exact version is recorded
+# in every run; pin the Colab runtime image when rerunning for comparison.

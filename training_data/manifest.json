@@ -1,0 +1,13 @@
+{
+  "generator": "fact-first deterministic templates",
+  "seed": 42,
+  "generator_sha256": "82778fa0c8ea5d855c226620851ec54e687aede77ddd6fa982c3d9f8f26127f3",
+  "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+  "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+  "train_count": 1000,
+  "validation_count": 200,
+  "train_sha256": "25e996481224c50676f09cf19955dacb0411712fc8d24b53f45f4c015776c606",
+  "validation_sha256": "260ba8421030d8d6e21af1a9ec8c67baecba2cac113e31e493a38ad608659514",
+  "benchmark_used_for_generation": false,
+  "limitations": "Pilot corpus: template-based, shared template family across splits; manual review and broader narrative variation are needed for stronger conclusions."
+}

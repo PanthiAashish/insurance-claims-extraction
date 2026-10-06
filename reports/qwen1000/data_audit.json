@@ -1,0 +1,40 @@
+{
+  "benchmark_source": "https://huggingface.co/datasets/Cleanlab/insurance-claims-extraction",
+  "upstream_split": "train; reserved entirely for project evaluation",
+  "splits": {
+    "benchmark": {
+      "count": 30,
+      "file_sha256": "a4d419f982e66a737bdc066c4702303724ceda66a747c02e414b72f42a52bd9d",
+      "content_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+      "schema_valid_answers": 30
+    },
+    "train": {
+      "count": 1000,
+      "file_sha256": "dd9afff5b9dc5324eb556f6f2b941a0df6093bfe9602cf29d49f771b8b36fc8a",
+      "content_sha256": "25e996481224c50676f09cf19955dacb0411712fc8d24b53f45f4c015776c606",
+      "schema_valid_answers": 1000
+    },
+    "validation": {
+      "count": 200,
+      "file_sha256": "87b54445fc4427e1f3cbe4aeb4db952a9492df6994f80b56194f71a764c5ebaa",
+      "content_sha256": "260ba8421030d8d6e21af1a9ec8c67baecba2cac113e31e493a38ad608659514",
+      "schema_valid_answers": 200
+    }
+  },
+  "normalized_narrative_overlap_counts": {
+    "train_validation": 0,
+    "train_benchmark": 0,
+    "validation_benchmark": 0
+  },
+  "exact_answer_benchmark_overlap_counts": {
+    "train": 0,
+    "validation": 0
+  },
+  "generator_manifest_verified": true,
+  "benchmark_used_for_generation": false,
+  "limitations": [
+    "Exact checks do not establish absence of paraphrases or semantic overlap.",
+    "Public benchmark exposure during model pretraining cannot be ruled out.",
+    "Synthetic training and validation share a template family."
+  ]
+}

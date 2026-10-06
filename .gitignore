@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+.env.*
+.venv/
+artifacts/**/*.tmp
+training_runs/
+cloud_runs/
+generated/
+*.zip

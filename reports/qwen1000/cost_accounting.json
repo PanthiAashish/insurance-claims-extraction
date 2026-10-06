@@ -1,0 +1,56 @@
+{
+  "basis": "USD per 1,000 sequential claims with the same narrative set, prompt, schema, and 1024-token output cap",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_hourly_usd": 0.74,
+  "gpu_rate_source": "User-reported deployed Runpod offer; not an invoice",
+  "api_rates_usd_per_million_tokens": {
+    "input": 2.5,
+    "cached_input": 1.25,
+    "output": 10.0
+  },
+  "api_rate_source": "https://developers.openai.com/api/docs/models/gpt-4o",
+  "api_rate_checked_date": "2026-10-05",
+  "api_tokens_for_30_claims": {
+    "prompt_tokens": 81831,
+    "completion_tokens": 7008,
+    "cached_prompt_tokens": 55680
+  },
+  "training_loop_seconds": 4668.166,
+  "training_loop_estimated_usd": 0.9595674555555556,
+  "training_preparation_export_seconds": 4700.036,
+  "training_preparation_export_estimated_usd": 0.9661185111111111,
+  "inference": [
+    {
+      "model": "GPT-4o (zero-shot, shared schema)",
+      "measured_claims": 30,
+      "measured_inference_seconds": 118.581,
+      "estimated_inference_usd": 0.2050575,
+      "sequential_seconds_per_1000": 3952.7,
+      "estimated_inference_usd_per_1000": 6.83525
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct (zero-shot, 4-bit, shared schema)",
+      "measured_claims": 30,
+      "measured_inference_seconds": 264.645,
+      "estimated_inference_usd": 0.05439924999999999,
+      "sequential_seconds_per_1000": 8821.5,
+      "estimated_inference_usd_per_1000": 1.8133083333333329
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct (QLoRA fine-tuned, 4-bit, shared schema)",
+      "measured_claims": 30,
+      "measured_inference_seconds": 449.375,
+      "estimated_inference_usd": 0.09237152777777778,
+      "sequential_seconds_per_1000": 14979.166666666666,
+      "estimated_inference_usd_per_1000": 3.079050925925926
+    }
+  ],
+  "amortization": "For N claims: adapted cost = inference cost + one-time training preparation/export cost; multiply by 1000/N for cost per 1000.",
+  "limitations": [
+    "These are modeled costs, not verified billed expenses.",
+    "GPU cost excludes loading for inference, installation, idle time, storage, transfer, taxes, pilots, and failed attempts.",
+    "API cost uses saved successful-response tokens and current standard rates; unrecorded failed/retried request charges are excluded.",
+    "API latency includes transport and SDK retries; local latency includes tokenization, synchronized generation, and decoding but excludes loading.",
+    "Projections assume serial execution and the same claim mix; they are not measured 1000-claim throughput."
+  ]
+}

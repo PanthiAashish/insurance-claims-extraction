@@ -1,0 +1,18 @@
+{
+  "status": "preliminary; incomplete extraction prompt",
+  "archived_at": "2026-09-28T01:39:03.157711+00:00",
+  "source_commit": "ac07e10a43797d7eb13d5201d38d1049171b44c2",
+  "files": {
+    "baseline_gpt4o.py": "1ce71cb96d5496d9b625c4dc52c0488a05bd54471b090603d4c6deea072653ac",
+    "baseline_qwen.py": "5c67f284b1b0049a8b16c0a87889b8ad2c48d70e75116ce51dc99e7b06488510",
+    "qwen_baseline_colab.ipynb": "39648b84c0d190ed64c6a1ad160ee49a2d89dd0e811c2a37e56786997ac83d07",
+    "score_utils.py": "80847e81fe7fcaacd40d4f84a568d25a6e7e6b65ea8ae44ed5283b458fb89cac",
+    "run_eval.py": "85268bb498926c9773519771396f77c4ab84b4360d7e39faffa34f2639f40d99",
+    "README.md": "81b75a01dca44a16360174bb5bd44f331912c5246940ebff69cf77c168ccfd6b",
+    "explore_dataset.py": "cad9f0094661c01f879aa81edbbaf810c33439b7b30316ac0bdf5af4633f3cbe",
+    "artifacts/dataset_full.json": "a4d419f982e66a737bdc066c4702303724ceda66a747c02e414b72f42a52bd9d",
+    "artifacts/gpt4o_baseline_results.json": "475614dba277a5ad9ec4e1f318ade2cb2734e8a0a8df03aaa75a557131d6affc",
+    "artifacts/qwen_baseline_results.json": "883b9efdfa09e627cff936e72132ce584cf85cb5b40ab1045dbf44949d3ca141",
+    "artifacts/results_table.json": "df183fb144698c00e4a89b6712895428ddbe06ea5dbe0a74f4e06e1d09c53244"
+  }
+}

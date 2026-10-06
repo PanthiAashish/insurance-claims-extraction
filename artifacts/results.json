@@ -1,0 +1,713 @@
+{
+  "protocol": "insurance-claims-extraction",
+  "comparison_complete": true,
+  "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+  "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+  "dataset_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+  "expected_n": 30,
+  "evaluation_source_sha256": "7cc6ffd0cf4d485e67dc09db8984e3fc50239d9b5cc3ee0e41a170d2787586a6",
+  "bootstrap": {
+    "method": "example-level bootstrap",
+    "replicates": 2000,
+    "seed": 0
+  },
+  "missing_models": [],
+  "results": [
+    {
+      "label": "GPT-4o (zero-shot, shared schema)",
+      "complete": true,
+      "n": 30,
+      "field_precision": 0.9173,
+      "field_recall": 0.9209,
+      "field_f1": 0.9191,
+      "output_exact_match_rate": 0.1667,
+      "f1_ci": [
+        0.8887,
+        0.9428
+      ],
+      "json_validity": 1.0,
+      "schema_validity": 1.0,
+      "schema_and_field_exact_match_rate": 0.1667,
+      "avg_latency_s": 3.953,
+      "median_latency_s": 4.767,
+      "p95_latency_s": 6.419,
+      "total_inference_time_s": 118.581,
+      "sequential_seconds_per_1000_claims": 3952.7,
+      "truncated_responses": 0,
+      "total_prompt_tokens": 81831,
+      "total_completion_tokens": 7008,
+      "per_field": {
+        "header.channel": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 0.9667,
+          "field_f1": 0.9831,
+          "output_exact_match_rate": 0.9667,
+          "support": 30,
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "header.claim_id": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 29,
+          "tp": 29,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1
+        },
+        "header.incident_date": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 0.9667,
+          "field_f1": 0.9831,
+          "output_exact_match_rate": 0.9667,
+          "support": 30,
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "header.report_date": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 30,
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "header.reported_by": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 30,
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "incident_description.estimated_damage_amount": {
+          "n": 30,
+          "field_precision": 0.9615,
+          "field_recall": 0.9615,
+          "field_f1": 0.9615,
+          "output_exact_match_rate": 0.9667,
+          "support": 26,
+          "tp": 25,
+          "fp": 1,
+          "fn": 1,
+          "tn": 4
+        },
+        "incident_description.incident_type": {
+          "n": 30,
+          "field_precision": 0.9,
+          "field_recall": 0.9,
+          "field_f1": 0.9,
+          "output_exact_match_rate": 0.9,
+          "support": 30,
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "tn": 0
+        },
+        "incident_description.location_type": {
+          "n": 30,
+          "field_precision": 0.9,
+          "field_recall": 0.9,
+          "field_f1": 0.9,
+          "output_exact_match_rate": 0.9,
+          "support": 30,
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "tn": 0
+        },
+        "incident_description.police_report_number": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16
+        },
+        "insured_objects": {
+          "n": 5,
+          "field_precision": 0.0,
+          "field_recall": 0.0,
+          "field_f1": 0.0,
+          "output_exact_match_rate": 1.0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5
+        },
+        "insured_objects.*.estimated_value": {
+          "n": 31,
+          "field_precision": 0.8947,
+          "field_recall": 0.8095,
+          "field_f1": 0.85,
+          "output_exact_match_rate": 0.871,
+          "support": 21,
+          "tp": 17,
+          "fp": 2,
+          "fn": 4,
+          "tn": 10
+        },
+        "insured_objects.*.location_address": {
+          "n": 31,
+          "field_precision": 0.7059,
+          "field_recall": 0.8,
+          "field_f1": 0.75,
+          "output_exact_match_rate": 0.8387,
+          "support": 15,
+          "tp": 12,
+          "fp": 5,
+          "fn": 3,
+          "tn": 14
+        },
+        "insured_objects.*.make_model": {
+          "n": 31,
+          "field_precision": 0.7407,
+          "field_recall": 0.7692,
+          "field_f1": 0.7547,
+          "output_exact_match_rate": 0.7097,
+          "support": 26,
+          "tp": 20,
+          "fp": 7,
+          "fn": 6,
+          "tn": 2
+        },
+        "insured_objects.*.object_id": {
+          "n": 31,
+          "field_precision": 0.5,
+          "field_recall": 0.75,
+          "field_f1": 0.6,
+          "output_exact_match_rate": 0.5484,
+          "support": 16,
+          "tp": 12,
+          "fp": 12,
+          "fn": 4,
+          "tn": 5
+        },
+        "insured_objects.*.object_type": {
+          "n": 31,
+          "field_precision": 0.8621,
+          "field_recall": 0.9259,
+          "field_f1": 0.8929,
+          "output_exact_match_rate": 0.8065,
+          "support": 27,
+          "tp": 25,
+          "fp": 4,
+          "fn": 2,
+          "tn": 0
+        },
+        "insured_objects.*.year": {
+          "n": 31,
+          "field_precision": 0.96,
+          "field_recall": 0.8889,
+          "field_f1": 0.9231,
+          "output_exact_match_rate": 0.9032,
+          "support": 27,
+          "tp": 24,
+          "fp": 1,
+          "fn": 3,
+          "tn": 4
+        },
+        "policy_details": {
+          "n": 5,
+          "field_precision": 0.0,
+          "field_recall": 0.0,
+          "field_f1": 0.0,
+          "output_exact_match_rate": 1.0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5
+        },
+        "policy_details.coverage_type": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 0.96,
+          "field_f1": 0.9796,
+          "output_exact_match_rate": 0.96,
+          "support": 25,
+          "tp": 24,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "policy_details.effective_date": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "policy_details.expiration_date": {
+          "n": 25,
+          "field_precision": 0.84,
+          "field_recall": 0.84,
+          "field_f1": 0.84,
+          "output_exact_match_rate": 0.84,
+          "support": 25,
+          "tp": 21,
+          "fp": 4,
+          "fn": 4,
+          "tn": 0
+        },
+        "policy_details.policy_number": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 25,
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "policy_details.policyholder_name": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 0.84,
+          "field_f1": 0.913,
+          "output_exact_match_rate": 0.84,
+          "support": 25,
+          "tp": 21,
+          "fp": 0,
+          "fn": 4,
+          "tn": 0
+        }
+      },
+      "validation_failures": [],
+      "settings": {
+        "model": "gpt-4o",
+        "temperature": 0,
+        "max_output_tokens": 1024,
+        "output_mode": "json_object",
+        "schema_constrained_decoding": false,
+        "latency_scope": "API request wall time; includes transport and any SDK retries",
+        "dataset_file_sha256": "a4d419f982e66a737bdc066c4702303724ceda66a747c02e414b72f42a52bd9d",
+        "sdk_retries": 2
+      },
+      "run_metadata": {
+        "protocol": "insurance-claims-extraction",
+        "started_at": "2026-09-28T01:50:54.786144+00:00",
+        "completed_at": "2026-09-28T02:01:00.180846+00:00",
+        "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+        "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+        "dataset_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+        "n_examples": 30,
+        "environment": {
+          "python": "3.9.6",
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "pydantic": "2.13.5",
+          "openai": "2.48.0"
+        },
+        "source_files_sha256": {
+          "claims_schema.py": "b577af2690c529457323a236a59ec434e720e4c32346d117f58f0a50096d2b3c",
+          "extraction_utils.py": "2bc4883921218cd282ad62c2efdbf5fb4a3ddbe510409f17ce3dbfcff7e8bffc",
+          "score_utils.py": "825972295b22e8961555f7b210fd43b1d02cb37d1b58c77d68a9b235a7adbb02",
+          "baseline_qwen.py": "f7f9240f16ec74c5013bbf49892420d52f118df197fcfd1b76cb031c5f9ac0c0",
+          "run_eval.py": "33b3d85a35a517b4ff6604ac382c83342013b428929cbd3f3872a4c1d52a3b9a",
+          "requirements.txt": "0d86e79e20c5413f3fee5eb968bc218ed7a1e9cd0dfc014629891f533d4b8779",
+          "requirements-gpu.txt": "15dcfdab7d9145e5a09e946620b9116fc66e39375d13960c667a36f24df2d944"
+        },
+        "source_provenance_note": "This completed run predates full source fingerprint logging. Shared files were preserved in the matching Colab bundle; the GPT API runner file was not included, so its exact source checksum is unavailable.",
+        "run_id": "b3f49c84a6de43afb690595415dc0d3c52a28c734462eb2e757929e791b962ea"
+      }
+    },
+    {
+      "label": "Qwen2.5-7B-Instruct (zero-shot, 4-bit, shared schema)",
+      "complete": true,
+      "n": 30,
+      "field_precision": 0.8363,
+      "field_recall": 0.8379,
+      "field_f1": 0.8371,
+      "output_exact_match_rate": 0.1,
+      "f1_ci": [
+        0.8045,
+        0.868
+      ],
+      "json_validity": 1.0,
+      "schema_validity": 0.9,
+      "schema_and_field_exact_match_rate": 0.1,
+      "avg_latency_s": 47.224,
+      "median_latency_s": 48.747,
+      "p95_latency_s": 51.972,
+      "total_inference_time_s": 1416.717,
+      "sequential_seconds_per_1000_claims": 47223.9,
+      "truncated_responses": 0,
+      "total_prompt_tokens": 83301,
+      "total_completion_tokens": 8276,
+      "per_field": {
+        "header.channel": {
+          "n": 30,
+          "field_precision": 0.9667,
+          "field_recall": 0.9667,
+          "field_f1": 0.9667,
+          "output_exact_match_rate": 0.9667,
+          "support": 30,
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "header.claim_id": {
+          "n": 30,
+          "field_precision": 0.9667,
+          "field_recall": 1.0,
+          "field_f1": 0.9831,
+          "output_exact_match_rate": 0.9667,
+          "support": 29,
+          "tp": 29,
+          "fp": 1,
+          "fn": 0,
+          "tn": 0
+        },
+        "header.incident_date": {
+          "n": 30,
+          "field_precision": 0.9667,
+          "field_recall": 0.9667,
+          "field_f1": 0.9667,
+          "output_exact_match_rate": 0.9667,
+          "support": 30,
+          "tp": 29,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "header.report_date": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 30,
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "header.reported_by": {
+          "n": 30,
+          "field_precision": 0.9333,
+          "field_recall": 0.9333,
+          "field_f1": 0.9333,
+          "output_exact_match_rate": 0.9333,
+          "support": 30,
+          "tp": 28,
+          "fp": 2,
+          "fn": 2,
+          "tn": 0
+        },
+        "incident_description.estimated_damage_amount": {
+          "n": 30,
+          "field_precision": 0.92,
+          "field_recall": 0.8846,
+          "field_f1": 0.902,
+          "output_exact_match_rate": 0.9,
+          "support": 26,
+          "tp": 23,
+          "fp": 2,
+          "fn": 3,
+          "tn": 4
+        },
+        "incident_description.incident_type": {
+          "n": 30,
+          "field_precision": 0.7,
+          "field_recall": 0.7,
+          "field_f1": 0.7,
+          "output_exact_match_rate": 0.7,
+          "support": 30,
+          "tp": 21,
+          "fp": 9,
+          "fn": 9,
+          "tn": 0
+        },
+        "incident_description.location_type": {
+          "n": 30,
+          "field_precision": 0.4667,
+          "field_recall": 0.4667,
+          "field_f1": 0.4667,
+          "output_exact_match_rate": 0.4667,
+          "support": 30,
+          "tp": 14,
+          "fp": 16,
+          "fn": 16,
+          "tn": 0
+        },
+        "incident_description.police_report_number": {
+          "n": 30,
+          "field_precision": 1.0,
+          "field_recall": 1.0,
+          "field_f1": 1.0,
+          "output_exact_match_rate": 1.0,
+          "support": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 16
+        },
+        "insured_objects": {
+          "n": 5,
+          "field_precision": 0.0,
+          "field_recall": 0.0,
+          "field_f1": 0.0,
+          "output_exact_match_rate": 1.0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5
+        },
+        "insured_objects.*.estimated_value": {
+          "n": 29,
+          "field_precision": 0.9,
+          "field_recall": 0.8571,
+          "field_f1": 0.878,
+          "output_exact_match_rate": 0.8966,
+          "support": 21,
+          "tp": 18,
+          "fp": 2,
+          "fn": 3,
+          "tn": 8
+        },
+        "insured_objects.*.location_address": {
+          "n": 29,
+          "field_precision": 0.6875,
+          "field_recall": 0.7333,
+          "field_f1": 0.7097,
+          "output_exact_match_rate": 0.8276,
+          "support": 15,
+          "tp": 11,
+          "fp": 5,
+          "fn": 4,
+          "tn": 13
+        },
+        "insured_objects.*.make_model": {
+          "n": 29,
+          "field_precision": 0.6296,
+          "field_recall": 0.6538,
+          "field_f1": 0.6415,
+          "output_exact_match_rate": 0.6207,
+          "support": 26,
+          "tp": 17,
+          "fp": 10,
+          "fn": 9,
+          "tn": 1
+        },
+        "insured_objects.*.object_id": {
+          "n": 29,
+          "field_precision": 0.4286,
+          "field_recall": 0.75,
+          "field_f1": 0.5455,
+          "output_exact_match_rate": 0.4138,
+          "support": 16,
+          "tp": 12,
+          "fp": 16,
+          "fn": 4,
+          "tn": 0
+        },
+        "insured_objects.*.object_type": {
+          "n": 29,
+          "field_precision": 0.9286,
+          "field_recall": 0.963,
+          "field_f1": 0.9455,
+          "output_exact_match_rate": 0.8966,
+          "support": 27,
+          "tp": 26,
+          "fp": 2,
+          "fn": 1,
+          "tn": 0
+        },
+        "insured_objects.*.year": {
+          "n": 29,
+          "field_precision": 0.9259,
+          "field_recall": 0.9259,
+          "field_f1": 0.9259,
+          "output_exact_match_rate": 0.8966,
+          "support": 27,
+          "tp": 25,
+          "fp": 2,
+          "fn": 2,
+          "tn": 1
+        },
+        "policy_details": {
+          "n": 5,
+          "field_precision": 0.0,
+          "field_recall": 0.0,
+          "field_f1": 0.0,
+          "output_exact_match_rate": 1.0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5
+        },
+        "policy_details.coverage_type": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 0.96,
+          "field_f1": 0.9796,
+          "output_exact_match_rate": 0.96,
+          "support": 25,
+          "tp": 24,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0
+        },
+        "policy_details.effective_date": {
+          "n": 25,
+          "field_precision": 0.76,
+          "field_recall": 0.76,
+          "field_f1": 0.76,
+          "output_exact_match_rate": 0.76,
+          "support": 25,
+          "tp": 19,
+          "fp": 6,
+          "fn": 6,
+          "tn": 0
+        },
+        "policy_details.expiration_date": {
+          "n": 25,
+          "field_precision": 0.72,
+          "field_recall": 0.72,
+          "field_f1": 0.72,
+          "output_exact_match_rate": 0.72,
+          "support": 25,
+          "tp": 18,
+          "fp": 7,
+          "fn": 7,
+          "tn": 0
+        },
+        "policy_details.policy_number": {
+          "n": 25,
+          "field_precision": 0.96,
+          "field_recall": 0.96,
+          "field_f1": 0.96,
+          "output_exact_match_rate": 0.96,
+          "support": 25,
+          "tp": 24,
+          "fp": 1,
+          "fn": 1,
+          "tn": 0
+        },
+        "policy_details.policyholder_name": {
+          "n": 25,
+          "field_precision": 1.0,
+          "field_recall": 0.52,
+          "field_f1": 0.6842,
+          "output_exact_match_rate": 0.52,
+          "support": 25,
+          "tp": 13,
+          "fp": 0,
+          "fn": 12,
+          "tn": 0
+        }
+      },
+      "validation_failures": [
+        {
+          "example_index": 12,
+          "parse_error": null,
+          "schema_errors": [
+            {
+              "path": "policy_details.effective_date",
+              "message": "Input should be a valid date in the format YYYY-MM-DD, invalid character in day"
+            }
+          ]
+        },
+        {
+          "example_index": 18,
+          "parse_error": null,
+          "schema_errors": [
+            {
+              "path": "incident_description.location_type",
+              "message": "Input should be 'intersection', 'highway', 'parking_lot', 'driveway', 'residential_street', 'residence_interior', 'residence_exterior', 'commercial_property' or 'public_property'"
+            }
+          ]
+        },
+        {
+          "example_index": 28,
+          "parse_error": null,
+          "schema_errors": [
+            {
+              "path": "incident_description.location_type",
+              "message": "Input should be 'intersection', 'highway', 'parking_lot', 'driveway', 'residential_street', 'residence_interior', 'residence_exterior', 'commercial_property' or 'public_property'"
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "tokenizer_revision": null,
+        "quantization": "4-bit NF4",
+        "compute_dtype": "torch.bfloat16",
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "do_sample": false,
+        "max_output_tokens": 1024,
+        "output_mode": "unconstrained",
+        "schema_constrained_decoding": false,
+        "latency_scope": "tokenization, synchronized GPU generation and decoding; excludes model loading",
+        "dataset_file_sha256": "a4d419f982e66a737bdc066c4702303724ceda66a747c02e414b72f42a52bd9d"
+      },
+      "run_metadata": {
+        "protocol": "insurance-claims-extraction",
+        "started_at": "2026-10-05T15:58:31.895665+00:00",
+        "completed_at": "2026-10-05T16:22:08.757259+00:00",
+        "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+        "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+        "dataset_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+        "n_examples": 30,
+        "environment": {
+          "python": "3.13.15",
+          "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+          "pydantic": "2.13.5",
+          "openai": "2.48.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "4.57.5",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0"
+        },
+        "source_files_sha256": {
+          "claims_schema.py": "89d26c681ca267e5adf36a698180e2c92dc2301cf1b464b10a15f24e54897e5d",
+          "extraction_utils.py": "1731886bf9373db868ca8b8fbfa4bb069326b210c6b857632c9b5bb3f09c180c",
+          "score_utils.py": "49fce37681306d6f7dbbfa3d9bd628b197a4eb9314c69e646664ffb16c2df739",
+          "baseline_gpt4o.py": "649241aa1bba7ad25a3d77395ac3a5ca31260ebd2cf1f4a74394a8b247c28e66",
+          "baseline_qwen.py": "8b5abeb9b55f80bc57508ec08d8c097a5aa6d850f52d3cad4c257318efc2795f",
+          "run_eval.py": "e4ddad8cd4c778a333dc46ad868c813987e569cb092e829ef9a1b72780e6a616",
+          "requirements.txt": "6e7cd67da2a15a3f3908f57265e6995de7b3f32c273acc14b4a371f97763e7d2",
+          "requirements-gpu.txt": "420b2ddce9c61f5fc70dde661daf00ffe2899969faab43d6826d97c83aacf993"
+        },
+        "source_provenance_note": null,
+        "run_id": "d33a308653d88fbd48cd35e7d3b2e7a75b838679bcddf942d0f1500bc263cc7a"
+      }
+    }
+  ],
+  "fine_tuning_comparison": null
+}
