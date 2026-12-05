@@ -91,12 +91,6 @@
       "jaccard_5gram": 0.0043
     },
     {
-      "candidate_id": "2275",
-      "closest_split": "train_v2",
-      "closest_row": 263,
-      "jaccard_5gram": 0.0022
-    },
-    {
       "candidate_id": "2053",
       "closest_split": "cleanlab_30",
       "closest_row": 25,
@@ -131,6 +125,12 @@
       "closest_split": "train_v2",
       "closest_row": 263,
       "jaccard_5gram": 0.0013
+    },
+    {
+      "candidate_id": "2153",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.002
     },
     {
       "candidate_id": "88",
@@ -199,12 +199,6 @@
       "jaccard_5gram": 0.0
     },
     {
-      "candidate_id": "1466",
-      "closest_split": "train_v1",
-      "closest_row": 304,
-      "jaccard_5gram": 0.0018
-    },
-    {
       "candidate_id": "1123",
       "closest_split": "train_v2",
       "closest_row": 263,
@@ -248,6 +242,12 @@
     },
     {
       "candidate_id": "1541",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1609",
       "closest_split": "validation_v2",
       "closest_row": 199,
       "jaccard_5gram": 0.0
@@ -314,5 +314,5 @@
     }
   ],
   "note": "Flags need manual review; absence of flags does not establish semantic or pretraining independence.",
-  "candidate_file_sha256": "fa36ee51c372cc501ba2313731de614315cda17647a1a2171f77d7770cbaec48"
+  "candidate_file_sha256": "cdf47f08f4c155da6cc511ab00bdb5605408a7484011df23dd13ab49eea0e58f"
 }

@@ -14,11 +14,27 @@ from account_final_eval import account
 from evaluate_finetuned_qwen import verify_evaluation_separation
 from freeze_final_eval import build_frozen_dataset
 from extraction_utils import content_hash, load_examples
+from review_source_assisted_labels import review
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class FinalEvaluationTests(unittest.TestCase):
+    def test_frozen_external_set_matches_reviewed_source_and_manifest(self):
+        folder = ROOT / 'artifacts/final_eval'
+        candidate_file = json.loads((folder / 'candidates.json').read_text())
+        candidates = candidate_file['candidates']
+        drafts = json.loads((folder / 'source_assisted_draft.json').read_text())
+        approved, summary = review(candidates, drafts)
+        frozen = load_examples(folder / 'frozen/dataset.json')
+        manifest = json.loads((folder / 'frozen/manifest.json').read_text())
+        self.assertEqual(len(approved), len(frozen))
+        self.assertEqual(len(frozen), 50)
+        self.assertEqual(content_hash(frozen), manifest['dataset_content_sha256'])
+        self.assertEqual(set(summary['source_event_counts'].values()), {10})
+        self.assertFalse(set(candidate_file['selection']['excluded_source_rows']) &
+                         {row['source_row_id'] for row in candidates})
+
     def test_adapter_accepts_separate_new_set_and_rejects_train_overlap(self):
         train = load_examples(ROOT / 'training_data_v2/train.json')
         validation = load_examples(ROOT / 'training_data_v2/validation.json')

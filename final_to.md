@@ -4,7 +4,7 @@
 
 **Scope.** This plan covers this insurance-claims repository only. Comments about a workout application or feedback-theme rankings concern other work and are excluded.
 
-**Implementation status (December 4, 2026).** The protocol and runbook are written. Fifty independently sourced synthetic first-notice narratives have been selected as **unlabeled candidates**, and the initial exact/5-word-overlap audit found zero flags against the original benchmark and both synthetic corpora. The adapter evaluation guard, paired analysis, and cost-accounting workflow have been prepared for a new set. The remaining critical path is narrative-grounded labeling/review, freezing the dataset, three fresh model runs, final analysis, and submission artifacts. No independent-set model score has been claimed.
+**Implementation status (December 5, 2026).** Fifty externally sourced synthetic first-notice narratives now have source-assisted, narrative-supported labels and a separate Codex assistant review. The set is frozen at content SHA-256 `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`; the overlap audit found zero flags against the original benchmark and both synthetic corpora. No independent human reviewer was available, and no new model score has been claimed. The remaining critical path is fresh inference for all three conditions, paired analysis, manual model-error review, and updating the final submission. The API account still reports no credits, and the old Runpod GPU is stopped.
 
 ## 1. Current implementation and evidence
 

@@ -1,0 +1,1145 @@
+{
+  "review": [
+    {
+      "source_row_id": 471,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.790401+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-16 SYN-Family-94",
+        "header.incident_date": "July 14, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000095",
+        "insured_objects.0.object_type": "utility room",
+        "insured_objects.0.location_address": "97 SYN-Street-97, SYN-City-07, KRP-75 01, SYN-Country",
+        "incident_description.incident_type": "fire",
+        "incident_description.location_type": "fire in the utility room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 423,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.790676+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-19 SYN-Family-71",
+        "header.incident_date": "2026-07-13",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "House",
+        "insured_objects.0.location_address": "74 SYN-Street-74, SYN-City-04, KRP-14 01, SYN-Country",
+        "incident_description.incident_type": "fire",
+        "incident_description.location_type": "chimney fire with flames visible from the top"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1048,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.790986+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-23 SYN-Family-75",
+        "header.incident_date": "2026-07-29",
+        "policy_details.policy_number": "PZ-PBI-500000076",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "78 SYN-Street-78, SYN-City-08, KRP-42 01, SYN-Country",
+        "incident_description.incident_type": "short-circuit in the home electrical wiring that ignited a fire",
+        "incident_description.location_type": "fire in the living room"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 436,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791198+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-8 SYN-Family-34",
+        "header.incident_date": "July 13, 2026",
+        "header.report_date": "2026-07-16",
+        "policy_details.policy_number": "PZ-PBI-000000035",
+        "policy_details.policyholder_name": "I am the policyholder",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "37 SYN-Street-37, SYN-City-07, KRP-55 01, SYN-Country",
+        "incident_description.incident_type": "preparing a meal on the hob in the kitchen. For a brief moment, I stepped away from the stove to attend to something else inside the house, leaving the cooking unattended. When I returned, I discovered that the food had ignited",
+        "incident_description.location_type": "hob in the kitchen"
+      },
+      "annotation_notes": "Incident category manually checked against narrative wording. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2178,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791361+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-7 SYN-Family-7",
+        "header.incident_date": "2026-08-29",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.location_address": "10 SYN-Street-10, SYN-City-10, KRP-66 01, SYN-Country",
+        "incident_description.incident_type": "electrical fault sparked a fire",
+        "incident_description.location_type": "fire that spread quickly within our kitchen"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1129,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791459+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-13 SYN-Family-65",
+        "header.incident_date": "August 1st, 2026",
+        "policy_details.policy_number": "PZ-PBI-500000066",
+        "insured_objects.0.object_type": "residence",
+        "insured_objects.0.location_address": "68 SYN-Street-68, SYN-City-08, KRP-72 01, SYN-Country",
+        "incident_description.incident_type": "fire",
+        "incident_description.location_type": "interior wall panels in the living room"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 822,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791540+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-1 SYN-Family-27",
+        "header.incident_date": "July 24, 2026",
+        "policy_details.policy_number": "PZ-PBI-500000028",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "30 SYN-Street-30",
+        "incident_description.incident_type": "short circuit in our tumble dryer started a fire",
+        "incident_description.location_type": "fire in the utility room"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 273,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791619+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-5 SYN-Family-5",
+        "header.incident_date": "2026-07-09",
+        "insured_objects.0.object_type": "residence",
+        "insured_objects.0.location_address": "8 SYN-Street-8, SYN-City-08, KRP-52 01, SYN-Country",
+        "incident_description.incident_type": "fire",
+        "incident_description.location_type": "rear exterior"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2218,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.791695+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-11 SYN-Family-37",
+        "header.incident_date": "2026-08-30",
+        "policy_details.policy_number": "PZ-PBI-000000038",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "40 SYN-Street-40, SYN-City-10, KRP-76 01, SYN-Country",
+        "incident_description.incident_type": "cooking on the stove caused a grease fire in the kitchen",
+        "incident_description.location_type": "fire in the kitchen"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 901,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792016+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-9 SYN-Family-87",
+        "header.incident_date": "July 26, 2026",
+        "header.report_date": "July 27, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000088",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "90 SYN-Street-90, SYN-City-10, KRP-26 01, SYN-Country",
+        "incident_description.incident_type": "cause was a short-circuit in the home electrical wiring",
+        "incident_description.location_type": "fire had started in the living room"
+      },
+      "annotation_notes": "Incident category manually checked against narrative wording. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1540,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792101+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-8 SYN-Family-34",
+        "header.incident_date": "2026-08-12",
+        "header.report_date": "2026-08-13",
+        "policy_details.policy_number": "PZ-PBI-000000035",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.location_address": "37 SYN-Street-37, SYN-City-07, KRP-55 01, SYN-Country",
+        "incident_description.location_type": "flooring in the hallway"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 134,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792198+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-5 SYN-Family-5",
+        "header.incident_date": "2026-07-04",
+        "header.report_date": "2026-07-06",
+        "policy_details.policy_number": "PZ-PBI-000000006",
+        "insured_objects.0.object_type": "wall",
+        "insured_objects.0.location_address": "8 SYN-Street-8, SYN-City-08, KRP-52 01, SYN-Country",
+        "incident_description.location_type": "flooring panels in living room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 362,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792274+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-15 SYN-Family-41",
+        "header.incident_date": "2026-07-11",
+        "insured_objects.0.object_type": "floor",
+        "incident_description.location_type": "radiator in the living room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2053,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792477+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-21 SYN-Family-47",
+        "header.incident_date": "2026-08-26",
+        "policy_details.policy_number": "PZ-PBI-000000048",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "50 SYN-Street-50, SYN-City-10, KRP-46 01, SYN-Country",
+        "incident_description.location_type": "pipe inside my flat"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 178,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.792763+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-11 SYN-Family-63",
+        "header.incident_date": "2026-07-06",
+        "policy_details.policy_number": "PZ-PBI-000000064",
+        "policy_details.policyholder_name": "my policy",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "66 SYN-Street-66, SYN-City-06, KRP-58 01, SYN-Country",
+        "incident_description.location_type": "saturating our ceilings"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2132,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.793015+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-1 SYN-Family-27",
+        "header.incident_date": "2026-08-28",
+        "policy_details.policy_number": "PZ-PBI-000000028",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "House",
+        "insured_objects.0.location_address": "30 SYN-Street-30, SYN-City-10, KRP-06 01, SYN-Country",
+        "incident_description.incident_type": "It split completely and released a large volume of water. Due to the pressure and flooding",
+        "incident_description.location_type": "rushing water coming from the front yard"
+      },
+      "annotation_notes": "Incident category manually checked against narrative wording. Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 379,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.793212+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-17 SYN-Family-69",
+        "header.incident_date": "2026-07-11",
+        "header.report_date": "2026-07-26",
+        "policy_details.policy_number": "PZ-PBI-000000070",
+        "policy_details.policyholder_name": "my insurance policy",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "72 SYN-Street-72, SYN-City-02, KRP-00 01, SYN-Country",
+        "incident_description.location_type": "fixed electrical installations in the utility room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 928,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.793293+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-13 SYN-Family-65",
+        "header.incident_date": "2026-07-26",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "68 SYN-Street-68, SYN-City-08, KRP-72 01, SYN-Country",
+        "incident_description.location_type": "ceiling within my flat"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1613,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.793595+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-16 SYN-Family-94",
+        "header.incident_date": "2026-08-14",
+        "policy_details.policy_number": "PZ-PBI-000000095",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "Flat",
+        "insured_objects.0.location_address": "97 SYN-Street-97, SYN-City-07, KRP-75 01, SYN-Country",
+        "incident_description.location_type": "shower tray"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2153,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.793786+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-3 SYN-Family-55",
+        "header.incident_date": "2026-08-29",
+        "policy_details.policy_number": "PZ-PBI-500000056",
+        "insured_objects.0.object_type": "Flat",
+        "insured_objects.0.make_model": "Flat",
+        "insured_objects.0.location_address": "58 SYN-Street-58, SYN-City-08, KRP-02 01, SYN-Country",
+        "incident_description.location_type": "chores in the kitchen"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Water leakage has no general schema enum; leave incident_type null unless burst-pipe flooding is explicit. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 88,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794016+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-12 SYN-Family-12",
+        "header.incident_date": "2026-07-03",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "15 SYN-Street-15, SYN-City-05, KRP-01 01, SYN-Country",
+        "incident_description.incident_type": "thunderstorm",
+        "incident_description.location_type": "lifted and dislodged large portions of the roofing material"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2011,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794193+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-15 SYN-Family-15",
+        "header.incident_date": "2026-08-25",
+        "insured_objects.0.object_type": "house",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "18 SYN-Street-18, SYN-City-08, KRP-22 01, SYN-Country",
+        "incident_description.incident_type": "thunderstorm",
+        "incident_description.location_type": "roof"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 524,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794308+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-26 SYN-Family-26",
+        "header.incident_date": "2026-07-15",
+        "policy_details.policy_number": "PZ-PBI-000000027",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "29 SYN-Street-29, SYN-City-09, KRP-99 01, SYN-Country",
+        "incident_description.incident_type": "thunderstorm"
+      },
+      "annotation_notes": "Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1980,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794389+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-7 SYN-Family-85",
+        "header.incident_date": "2026-08-24",
+        "policy_details.policy_number": "PZ-PBI-000000086",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.location_address": "88 SYN-Street-88, SYN-City-08, KRP-12 01, SYN-Country",
+        "incident_description.incident_type": "storm"
+      },
+      "annotation_notes": "Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 187,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794478+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-15 SYN-Family-41",
+        "header.incident_date": "2026-07-06",
+        "policy_details.policy_number": "PZ-PBI-000000042",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.location_address": "44 SYN-Street-44, SYN-City-04, KRP-04 01, SYN-Country",
+        "incident_description.incident_type": "storm",
+        "incident_description.location_type": "tree onto the property"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 782,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794649+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-4 SYN-Family-82",
+        "header.incident_date": "2026-07-22",
+        "insured_objects.0.object_type": "house",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "85 SYN-Street-85, SYN-City-05, KRP-91 01, SYN-Country",
+        "incident_description.incident_type": "storm",
+        "incident_description.location_type": "roof"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 399,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794729+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-11 SYN-Family-89",
+        "header.incident_date": "July 12, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000090",
+        "insured_objects.0.object_type": "house",
+        "insured_objects.0.make_model": "house",
+        "incident_description.incident_type": "thunderstorm",
+        "incident_description.location_type": "chimney stack on our house collapsed"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1792,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794895+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-20 SYN-Family-98",
+        "header.incident_date": "2026-08-19",
+        "policy_details.policy_number": "PZ-PBI-000000099",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "101 SYN-Street-101, SYN-City-01, KRP-03 01, SYN-Country",
+        "incident_description.incident_type": "storm",
+        "incident_description.location_type": "roof"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1673,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.794967+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-19 SYN-Family-97",
+        "header.incident_date": "August 16, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000098",
+        "insured_objects.0.object_type": "home",
+        "incident_description.incident_type": "storm",
+        "incident_description.location_type": "right off the roof"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 612,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.795235+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-8 SYN-Family-34",
+        "header.incident_date": "July 18, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000035",
+        "policy_details.policyholder_name": "my policy",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "37 SYN-Street-37",
+        "incident_description.incident_type": "Storm",
+        "incident_description.location_type": "branch flying directly into the back of the house"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1788,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.795381+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-16 SYN-Family-68",
+        "header.incident_date": "2026-08-19",
+        "policy_details.policy_number": "PZ-PBI-000000069",
+        "policy_details.policyholder_name": "I am the policyholder",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "71 SYN-Street-71, SYN-City-01, KRP-93 01, SYN-Country",
+        "incident_description.incident_type": "burglary",
+        "incident_description.location_type": "damage is concentrated in the rear entrance hallway"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1123,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.795559+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-12 SYN-Family-90",
+        "header.incident_date": "July 31, 2026",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "93 SYN-Street-93, SYN-City-03, KRP-47 01, SYN-Country",
+        "incident_description.incident_type": "break-in",
+        "incident_description.location_type": "damage inside the flat"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 557,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.795733+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-18 SYN-Family-18",
+        "header.incident_date": "July 16, 2026",
+        "header.report_date": "July 19, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000019",
+        "policy_details.policyholder_name": "my policy",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "21 SYN-Street-21, SYN-City-01, KRP-43 01, SYN-Country",
+        "incident_description.incident_type": "burglary",
+        "incident_description.location_type": "forcibly entered our living space"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1471,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.795941+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-16 SYN-Family-94",
+        "header.incident_date": "2026-08-11",
+        "policy_details.policy_number": "PZ-PBI-500000095",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "incident_description.incident_type": "broke into",
+        "incident_description.location_type": "damage is mostly right at the entrance hallway"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2154,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796144+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-12 SYN-Family-64",
+        "header.incident_date": "August 29, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000065",
+        "policy_details.policyholder_name": "I am the policyholder",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "67 SYN-Street-67, SYN-City-07, KRP-65 01, SYN-Country",
+        "incident_description.incident_type": "burglary",
+        "incident_description.location_type": "entered my living room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 543,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796230+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-20 SYN-Family-46",
+        "header.incident_date": "July 16, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000047",
+        "policy_details.policyholder_name": "My policy",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "49 SYN-Street-49, SYN-City-09",
+        "incident_description.incident_type": "someone forced their way through the back door",
+        "incident_description.location_type": "Fiberglass Exterior Wall Cladding"
+      },
+      "annotation_notes": "Incident category manually checked against narrative wording. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 583,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796438+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-24 SYN-Family-76",
+        "header.incident_date": "July 17, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000077",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "79 SYN-Street-79, SYN-City-09, KRP-49 01, SYN-Country",
+        "incident_description.incident_type": "burglary",
+        "incident_description.location_type": "living room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1559,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796556+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-2 SYN-Family-54",
+        "header.incident_date": "2026-08-13",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "57 SYN-Street-57",
+        "incident_description.incident_type": "break-in",
+        "incident_description.location_type": "ground-floor window on the south side"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1541,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796735+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-17 SYN-Family-43",
+        "header.incident_date": "2026-08-12",
+        "policy_details.policy_number": "PZ-PBI-000000044",
+        "policy_details.policyholder_name": "my policy",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "46 SYN-Street-46, SYN-City-06, KRP-18 01, SYN-Country",
+        "incident_description.incident_type": "burglary",
+        "incident_description.location_type": "through the front door"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1609,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.796811+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-21 SYN-Family-73",
+        "header.incident_date": "2026-08-14",
+        "policy_details.policy_number": "PZ-PBI-000000074",
+        "policy_details.policyholder_name": "holding policy",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "76 SYN-Street-76, SYN-City-06, KRP-28 01, SYN-Country",
+        "incident_description.incident_type": "break-in",
+        "incident_description.location_type": "Intruders forced the exterior back door"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1390,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.797157+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-20 SYN-Family-72",
+        "header.incident_date": "August 8, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000073",
+        "policy_details.policyholder_name": "my policy",
+        "insured_objects.0.object_type": "flat",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "75 SYN-Street-75, SYN-City-05, KRP-21 01, SYN-Country",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "move through the rooms"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 910,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.797223+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-18 SYN-Family-44",
+        "header.incident_date": "2026-07-26",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "47 SYN-Street-47, SYN-City-07, KRP-25 01, SYN-Country",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "garage door"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1352,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.797304+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-12 SYN-Family-12",
+        "header.incident_date": "2026-08-07",
+        "policy_details.policy_number": "PZ-PBI-000000013",
+        "insured_objects.0.object_type": "door",
+        "insured_objects.0.location_address": "15 SYN-Street-15",
+        "incident_description.incident_type": "They covered about twelve square meters of the main living room wall in thick spray paint",
+        "incident_description.location_type": "main living room wall"
+      },
+      "annotation_notes": "Incident category manually checked against narrative wording. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 978,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.797616+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-10 SYN-Family-36",
+        "header.incident_date": "July 27, 2026",
+        "header.report_date": "2026-07-28",
+        "policy_details.policy_number": "PZ-PBI-000000037",
+        "policy_details.policyholder_name": "I am the policyholder",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "39 SYN-Street-39",
+        "incident_description.incident_type": "vandalized",
+        "incident_description.location_type": "vandalized the house with graffiti"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2264,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.797842+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-3 SYN-Family-29",
+        "header.incident_date": "September 1, 2026",
+        "header.report_date": "2026-09-02",
+        "policy_details.policy_number": "PZ-PBI-000000030",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "32 SYN-Street-32, SYN-City-02, KRP-20 01, SYN-Country",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "damage the building structure in the entrance area"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1321,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.798026+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-4 SYN-Family-82",
+        "header.incident_date": "August 6, 2026",
+        "insured_objects.0.object_type": "house",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "85 SYN-Street-85",
+        "incident_description.incident_type": "Vandalism",
+        "incident_description.location_type": "control housing mounted near the front entrance"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 2240,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.798093+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-21 SYN-Family-99",
+        "header.incident_date": "August 31, 2026",
+        "policy_details.policy_number": "PZ-PBI-500000100",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "102 SYN-Street-102",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "threw paint at the exterior"
+      },
+      "annotation_notes": "Narrative policy ID differs from source structured ID; narrative governs; check manually. Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 666,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.798166+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-11 SYN-Family-89",
+        "header.incident_date": "2026-07-19",
+        "insured_objects.0.object_type": "property",
+        "insured_objects.0.make_model": "flat",
+        "insured_objects.0.location_address": "92 SYN-Street-92, SYN-City-02, KRP-40 01, SYN-Country",
+        "incident_description.incident_type": "vandalized",
+        "incident_description.location_type": "In the living room"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 784,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.798353+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-18 SYN-Family-18",
+        "header.incident_date": "July 23, 2026",
+        "policy_details.policy_number": "PZ-PBI-000000019",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.location_address": "21 SYN-Street-21, SYN-City-01, KRP-43 01, SYN-Country",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "At the exterior front entrance"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    },
+    {
+      "source_row_id": 1956,
+      "review_method": "separated_second_pass",
+      "reviewer": "Codex assistant; source-assisted labels, no independent human reviewer",
+      "reviewed_at": "2026-12-05T06:57:40.798498+00:00",
+      "support": {
+        "header.reported_by": "SYN-Given-11 SYN-Family-11",
+        "header.incident_date": "2026-08-23",
+        "policy_details.policy_number": "PZ-PBI-000000012",
+        "insured_objects.0.object_type": "home",
+        "insured_objects.0.make_model": "house",
+        "insured_objects.0.location_address": "14 SYN-Street-14, SYN-City-04, KRP-94 01, SYN-Country",
+        "incident_description.incident_type": "vandalism",
+        "incident_description.location_type": "flooding and water damage throughout the interior"
+      },
+      "annotation_notes": "Location category manually checked against narrative wording. Source fields generated candidate values; every non-null value must be checked against the quoted first-notice text. Review all nulls and category mappings independently. Separate QA pass checked text hash, schema, all support excerpts, visible policy IDs, and category coverage. No independent human adjudication."
+    }
+  ],
+  "overlap_audit": {
+    "method": "lowercase alphanumeric normalization and 5-word Jaccard",
+    "threshold": 0.8,
+    "candidate_count": 50,
+    "comparison_counts": {
+      "cleanlab_30": 30,
+      "train_v1": 1000,
+      "validation_v1": 200,
+      "train_v2": 1000,
+      "validation_v2": 200
+    },
+    "cross_split_flags": [],
+    "within_candidate_flags": [],
+    "closest_cross_split_match_per_candidate": [
+      {
+        "candidate_id": "471",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0046
+      },
+      {
+        "candidate_id": "423",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0023
+      },
+      {
+        "candidate_id": "1048",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0014
+      },
+      {
+        "candidate_id": "436",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "2178",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1129",
+        "closest_split": "cleanlab_30",
+        "closest_row": 13,
+        "jaccard_5gram": 0.0015
+      },
+      {
+        "candidate_id": "822",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "273",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "2218",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "901",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0014
+      },
+      {
+        "candidate_id": "1540",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "134",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0043
+      },
+      {
+        "candidate_id": "362",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0043
+      },
+      {
+        "candidate_id": "2053",
+        "closest_split": "cleanlab_30",
+        "closest_row": 25,
+        "jaccard_5gram": 0.0017
+      },
+      {
+        "candidate_id": "178",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0016
+      },
+      {
+        "candidate_id": "2132",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0021
+      },
+      {
+        "candidate_id": "379",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "928",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1613",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0013
+      },
+      {
+        "candidate_id": "2153",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.002
+      },
+      {
+        "candidate_id": "88",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "2011",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0023
+      },
+      {
+        "candidate_id": "524",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1980",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "187",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "782",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.002
+      },
+      {
+        "candidate_id": "399",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0048
+      },
+      {
+        "candidate_id": "1792",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1673",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "612",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0016
+      },
+      {
+        "candidate_id": "1788",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1123",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0022
+      },
+      {
+        "candidate_id": "557",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0022
+      },
+      {
+        "candidate_id": "1471",
+        "closest_split": "cleanlab_30",
+        "closest_row": 0,
+        "jaccard_5gram": 0.0037
+      },
+      {
+        "candidate_id": "2154",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "543",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0046
+      },
+      {
+        "candidate_id": "583",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0023
+      },
+      {
+        "candidate_id": "1559",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.004
+      },
+      {
+        "candidate_id": "1541",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1609",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1390",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0013
+      },
+      {
+        "candidate_id": "910",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0046
+      },
+      {
+        "candidate_id": "1352",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0046
+      },
+      {
+        "candidate_id": "978",
+        "closest_split": "train_v1",
+        "closest_row": 582,
+        "jaccard_5gram": 0.0016
+      },
+      {
+        "candidate_id": "2264",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0015
+      },
+      {
+        "candidate_id": "1321",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0021
+      },
+      {
+        "candidate_id": "2240",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "666",
+        "closest_split": "train_v2",
+        "closest_row": 263,
+        "jaccard_5gram": 0.0042
+      },
+      {
+        "candidate_id": "784",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      },
+      {
+        "candidate_id": "1956",
+        "closest_split": "validation_v2",
+        "closest_row": 199,
+        "jaccard_5gram": 0.0
+      }
+    ],
+    "note": "Flags need manual review; absence of flags does not establish semantic or pretraining independence."
+  }
+}

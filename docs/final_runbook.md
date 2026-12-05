@@ -1,6 +1,6 @@
 # Final evaluation runbook
 
-This is the execution checklist for [the final protocol](final_protocol.md). As of December 4, 2026, the 50 external narratives are **unlabeled candidates**. No final-set model score exists yet.
+This is the execution checklist for [the final protocol](final_protocol.md). As of December 5, 2026, the 50 external narratives have source-assisted, assistant-reviewed reference answers frozen at content hash `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. No final-set model score exists yet. There was no independent human label reviewer.
 
 ## Source and annotation
 
@@ -23,9 +23,9 @@ An unreviewed worksheet is available at `artifacts/final_eval/annotations_draft.
 
 An optional `scripts/draft_external_annotations.py` can suggest labels using `gpt-4.1-mini`; its output is explicitly unreviewed and cannot be frozen directly. On December 4, 2026, a one-row test call returned `credit_balance_exhausted` before producing a draft. The worksheet therefore contains no model-generated suggestions. Human annotation can proceed without API access.
 
-Create a JSON annotation list with exactly one object per candidate. Each object needs `source_row_id`, schema-compliant `ground_truth`, `review_status: "approved"`, `review_method: "independent"` or `"separated_second_pass"`, `reviewer`, `reviewed_at`, and `support`. `support` maps every non-null flattened path to a literal excerpt from that candidate's narrative. Example support keys: `header.reported_by`, `policy_details.policy_number`, and `insured_objects.0.make_model`. Keep annotation notes explaining ambiguous and null choices. The reviewer must read **only the selected first-notice narrative** for reference values; structured source fields are a cross-check after annotation, never extra facts supplied to the model.
+The reviewed annotations are now in `artifacts/final_eval/annotations_reviewed.json`. Each object has `source_row_id`, schema-compliant `ground_truth`, a literal text excerpt for every non-null flattened field, and a disclosed assistant second-pass review record. Source structured fields suggested values, but a value was included only when the first-notice narrative supported it. The model sees **only the first-notice narrative**. A human audit remains desirable; do not call these expert labels.
 
-Once all labels are reviewed, freeze them. The command refuses a partial, schema-invalid, unsupported, or unapproved annotation set and refuses to overwrite an existing freeze.
+The labels have been frozen. The command below documents how to reproduce the freeze in an empty output directory; it refuses a partial, schema-invalid, unsupported, or unapproved set and refuses to overwrite the existing freeze.
 
 ```bash
 PYTHONPATH=scripts python3 scripts/freeze_final_eval.py \

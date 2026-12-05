@@ -1,6 +1,6 @@
 # Final independent evaluation protocol
 
-**Status: protocol frozen before final-set model inference.** The evaluation set is not frozen yet because its references require narrative-level annotation and review. Do not describe candidate rows as a completed benchmark or run final models on them.
+**Status: dataset frozen before final-set model inference on December 5, 2026.** The 50 reference answers were drafted with source structured fields, checked against literal evidence in each first-notice narrative, and given a separate assistant QA pass. There was no independent human label reviewer. The frozen dataset content SHA-256 is `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. No new model scores exist yet; results from these labels must disclose their source-assisted provenance and review limit.
 
 ## Research question and fixed conditions
 
@@ -10,7 +10,9 @@ The three conditions are base `Qwen/Qwen2.5-7B-Instruct` at pinned revision `a09
 
 ## Dataset and labels
 
-The planned source is [GNOTHEIA Synthetic Insurance Dataset v2](https://huggingface.co/datasets/gratex/GNOTHEIA-synthetic-insurance-dataset-v2), Apache 2.0, pinned to revision `deaf8028cf6de823d8edbe229202a625d58bd793`. Its card describes 2,305 synthetic English insurance claim contexts with first-notice documents. `scripts/prepare_external_candidates.py` restricts selection to building-policy (`PBI`) cases and deterministically selects 10 first-notice narratives from each of five source events: fire, water leakage, storm, burglary, and vandalism. Restricting to building policies reduces ambiguous mapping of many household contents to this project's insured-object schema, but narrows the population to property-building claims. The output in `artifacts/final_eval/candidates.json` is an **annotation queue**, not ground truth. Its source row ID, policy product, and event are provenance metadata and must not be shown to the model. Source fields may be used to check annotations but cannot override facts absent from the supplied narrative.
+The source is [GNOTHEIA Synthetic Insurance Dataset v2](https://huggingface.co/datasets/gratex/GNOTHEIA-synthetic-insurance-dataset-v2), Apache 2.0, pinned to revision `deaf8028cf6de823d8edbe229202a625d58bd793`. Its card describes 2,305 synthetic English insurance claim contexts with first-notice documents and structured claim/policy fields. `scripts/prepare_external_candidates.py` restricts selection to building-policy (`PBI`) cases and deterministically selects 10 first-notice narratives from each of five source events: fire, water leakage, storm, burglary, and vandalism. Two source rows were excluded before inference for malformed or contradictory first-notice text; the selector records their IDs and reasons. Restricting to building policies reduces ambiguous mapping of many household contents to this project's insured-object schema, but narrows the population to property-building claims. The source row ID, policy product, event, and structured source fields are never shown to the evaluated models.
+
+`scripts/draft_source_assisted_labels.py` proposed reference values from the source structure only when corresponding evidence appeared in the selected first-notice text. The category and location decisions were then reviewed against narrative excerpts. `scripts/review_source_assisted_labels.py` performed a separate 50-row check of text hashes, schema validity, every non-null evidence excerpt, visible policy identifiers, and category coverage. The reviewer is disclosed as a Codex assistant, **not an independent human**. The review summary is in `reports/final_eval/label_review.json`; each row's excerpt and decision notes are in `artifacts/final_eval/annotations_reviewed.json`. Nine general water leaks retain null incident category because the existing enum lacks one; two storms retain null location because indoor and outdoor damage coexist. This is a source-assisted synthetic reference set, not expert-annotated real claims.
 
 Annotate only what the selected first-notice text supports under the unchanged schema. Use null for unavailable or ambiguous values, including any incident category that does not fit the existing enum. Do not force a source identifier into a format the narrative does not support. Do not use supporting documents, source structured fields, or outside knowledge to fill missing facts. Record which narrative span supports each non-null label and an explanation for ambiguous fields. Independently review at least 20% of rows if a second reviewer is available; otherwise do a separated second pass and disclose its limits. Check all dates, monetary amounts, IDs, and null decisions. Resolve disagreement before freezing.
 
@@ -30,7 +32,7 @@ Use the same final claim mix for all models. Report measured inference time and 
 
 ## Run gates
 
-1. Finish references, review, overlap decisions, and freeze the final dataset hash.
+1. References, assistant review, overlap decisions, and dataset freeze are complete. Seek an independent human audit if possible; report that none was available for the current score.
 2. Run a small fixture through all code paths; reject any old-dataset output or adapter/training mismatch.
 3. Run complete fresh responses for all three conditions on the frozen set and retain raw output and metadata.
 4. Regenerate metrics and paired analysis from raw outputs, perform the prespecified error review, and publish the final report and code demo.

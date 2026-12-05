@@ -1,0 +1,15 @@
+{
+  "status": "frozen_before_model_inference",
+  "frozen_at_utc": "2026-12-05T06:57:44.239456+00:00",
+  "source_url": "https://huggingface.co/datasets/gratex/GNOTHEIA-synthetic-insurance-dataset-v2",
+  "source_revision": "deaf8028cf6de823d8edbe229202a625d58bd793",
+  "source_file_sha256": "d9f14419b47923656c8a5d10e37e49977bd28d4b903f638c8ea7f2e732db7cfb",
+  "candidate_file_sha256": "cdf47f08f4c155da6cc511ab00bdb5605408a7484011df23dd13ab49eea0e58f",
+  "annotation_file_sha256": "e80055e4ce2c8da2d34053222e4078279f5a0ca05a9dea5d084371be2c0f98b2",
+  "dataset_content_sha256": "5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915",
+  "claim_count": 50,
+  "synthetic_source": true,
+  "review_methods": [
+    "separated_second_pass"
+  ]
+}

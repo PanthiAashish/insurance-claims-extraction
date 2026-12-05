@@ -1,0 +1,30 @@
+{
+  "status": "source_assisted_labels_reviewed_by_ai_no_independent_human",
+  "claim_count": 50,
+  "non_null_field_counts": {
+    "header.incident_date": 50,
+    "header.report_date": 8,
+    "header.reported_by": 50,
+    "incident_description.incident_type": 41,
+    "incident_description.location_type": 48,
+    "insured_objects.0.location_address": 46,
+    "insured_objects.0.make_model": 32,
+    "insured_objects.0.object_type": 50,
+    "policy_details.policy_number": 37,
+    "policy_details.policyholder_name": 12
+  },
+  "source_event_counts": {
+    "Burglary": 10,
+    "Fire": 10,
+    "Storm": 10,
+    "Vandalism": 10,
+    "Waterleakage": 10
+  },
+  "review_scope": "Every row and non-null field received literal-evidence and schema checks; category and ambiguity cases were inspected separately.",
+  "limitations": [
+    "This is a separate assistant review, not independent human annotation.",
+    "The source is synthetic, and source structured fields helped propose values.",
+    "Two storm notices retain null location because both interior and exterior damage appear.",
+    "Nine water-leakage notices retain null incident category because the project enum lacks a general leak category."
+  ]
+}

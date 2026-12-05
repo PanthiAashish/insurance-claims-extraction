@@ -16,11 +16,17 @@ SOURCE_URL = 'https://huggingface.co/datasets/gratex/GNOTHEIA-synthetic-insuranc
 SOURCE_REVISION = 'deaf8028cf6de823d8edbe229202a625d58bd793'
 SOURCE_SHA256 = 'd9f14419b47923656c8a5d10e37e49977bd28d4b903f638c8ea7f2e732db7cfb'
 EVENTS = ('Fire', 'Waterleakage', 'Storm', 'Burglary', 'Vandalism')
+EXCLUDED_SOURCE_ROWS = {
+    2275: 'First-notice text contains a generation transcript and editing instructions before the claim narrative.',
+    1466: 'First notice simultaneously calls the loss site a restaurant and a private dwelling, making the location reference ambiguous.',
+}
 
 
 def select_candidates(rows: list[dict], per_event: int = 10) -> list[dict]:
     buckets = {event: [] for event in EVENTS}
     for row in rows:
+        if row['id'] in EXCLUDED_SOURCE_ROWS:
+            continue
         data = row['data']
         event = data['claim']['lossEvent']
         if event not in buckets or data['policy']['product'] != 'PBI':
@@ -73,10 +79,11 @@ def main():
         'source_file_sha256': source_sha256,
         'source_license': 'Apache-2.0',
         'source_is_synthetic': True,
-        'selection': {'method': 'SHA-256 rank within five source loss events among PBI building-policy claims',
+        'selection': {'method': 'SHA-256 rank within five source loss events among PBI building-policy claims after documented text-quality exclusions',
                       'per_event': args.per_event, 'event_counts': dict(Counter(
-                          row['source_event'] for row in candidates))},
-        'annotation_warning': 'No ground truth is present. Annotate from claim_text alone; source fields are metadata, not model input.',
+                          row['source_event'] for row in candidates)),
+                      'excluded_source_rows': EXCLUDED_SOURCE_ROWS},
+        'annotation_warning': 'Candidate rows have no project-schema references. Source structured fields can suggest values but every label requires evidence in claim_text; no source metadata enters model input.',
         'candidates': candidates,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
