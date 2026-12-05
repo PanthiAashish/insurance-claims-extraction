@@ -9,3 +9,10 @@ training_runs/
 cloud_runs/
 generated/
 *.zip
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb

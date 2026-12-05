@@ -6,19 +6,19 @@ The [midterm report](midterm%20report.md) documents Weeks 1–7, evidence, progr
 
 ## Current status and results
 
-All three models were evaluated on the same frozen 30-claim [Cleanlab benchmark](https://huggingface.co/datasets/Cleanlab/insurance-claims-extraction), using a shared prompt and JSON schema. The final Qwen baseline and adapted model were both measured on an NVIDIA RTX 4090. GPT-4o responses were reused from the completed API baseline.
+The latest experiment evaluated base and revised-data QLoRA Qwen on the same frozen 30-claim [Cleanlab benchmark](https://huggingface.co/datasets/Cleanlab/insurance-claims-extraction), using a shared prompt and JSON schema on an RTX 6000 Ada. GPT-4o responses were reused from the completed API baseline. The original RTX 4090 experiment remains documented below.
 
 | Model | Field F1 | 95% bootstrap interval | JSON parsing | Schema compliance | Mean latency per claim |
 | --- | ---: | --- | ---: | ---: | ---: |
 | GPT-4o, zero-shot | 91.91% | 88.87–94.28% | 100% | 100% | 3.95 s |
-| Qwen2.5-7B-Instruct, zero-shot | 83.22% | 80.08–86.28% | 100% | 90% | 8.82 s |
-| Qwen2.5-7B-Instruct, QLoRA | 80.67% | 76.43–84.58% | 100% | 100% | 14.98 s |
+| Qwen2.5-7B-Instruct, zero-shot | 84.39% | 81.10–87.36% | 100% | 90% | 7.74 s |
+| Qwen2.5-7B-Instruct, revised-data QLoRA | 86.31% | 82.77–89.54% | 100% | 96.67% | 13.20 s |
 
-**Fine-tuning improved schema compliance, but did not improve extraction accuracy or inference speed in this experiment.** Field F1 decreased by 2.55 percentage points relative to base Qwen; inference took approximately 1.70 times as long. GPT-4o had the highest observed F1. These are results on a small benchmark, not population-level conclusions. The intervals are estimated separately for each model; a paired comparison is needed to assess uncertainty in the difference.
+The revised adapter gained **1.92 field F1 points** over the same-run base model. A paired claim bootstrap gives a 95% interval of **−0.26 to +4.20 points**, so the gain is uncertain. Inference took approximately 1.71 times as long. GPT-4o had the highest observed F1. The 30 benchmark claims informed the revised data design, so a fresh independent test is needed for a stronger generalization claim.
 
-The completed run trained on **1,000 synthetic examples**, validated on **200 separate synthetic examples**, and completed **250 optimizer steps over two epochs**. Training, validation, and checkpoint saving took **77.8 minutes** on an RTX 4090; model preparation through final adapter export took **78.3 minutes**. The selected adapter came from checkpoint 100, with the lowest synthetic validation loss. The benchmark did not select the checkpoint.
+The revised run trained on **1,000 synthetic examples**, validated on **200 separate synthetic examples**, and completed **250 optimizer steps over two epochs**. The training loop took **93.8 minutes** on an RTX 6000 Ada. Checkpoint 75 was selected by synthetic validation loss, not benchmark performance.
 
-See [the experiment report](reports/qwen1000/README.md), [machine-readable metrics](reports/qwen1000/results.json), and [training record](reports/qwen1000/training_summary.json). Raw responses for all three models are retained alongside them. The earlier T4 Qwen baseline in `artifacts/` is a separate run; the table above uses the final RTX 4090 results in `reports/qwen1000/`.
+See the [revised experiment report](reports/qwen_v2/README.md), [paired analysis](reports/qwen_v2/paired_analysis.md), and [machine-readable metrics](reports/qwen_v2/results.json). The [original experiment](reports/qwen1000/README.md) remains available for comparison. Raw responses for all three conditions are retained in each report directory.
 
 ### Data and expense audit
 
@@ -43,9 +43,9 @@ python3 scripts/audit_experiment.py
 
 ## What the result means
 
-The project now has a working, auditable baseline-to-fine-tuning pipeline and a completed three-model comparison. It demonstrates that producing valid schema-conforming JSON and extracting the correct facts are distinct objectives: the adapted model met the schema more consistently while its field accuracy declined.
+The project has an auditable three-model development comparison. The revised adapter improved observed field F1 and schema compliance over the same-run base Qwen, but its paired F1 interval includes zero. Producing schema-conforming JSON and extracting correct facts remain separate outcomes: the adapted model made fewer total field mismatches but no complete claim exactly matched the reference, compared with three exact claims for base Qwen.
 
-A plausible explanation is that the synthetic templates did not cover the variety of benchmark narratives. This remains a hypothesis until errors are inspected. The training and validation splits share a template family, so the very low synthetic validation loss is not evidence of generalization to real claims. More epochs on the same data are not an established remedy.
+The first synthetic corpus used narrow templates; the revised corpus broadened layouts and fact expressions. The revised adapter's validation still shares some sentence templates with training, and the 30-claim benchmark informed data design. The existing result cannot establish generalization to real claims or prove that the data revision caused the observed gain.
 
 ## Repository layout
 
@@ -129,12 +129,10 @@ PYTHONPATH=scripts python3 -m unittest discover -s tests -v
 
 The suite checks schema handling, scoring, provenance, synthetic splits, checkpoint compatibility, and completion-loss equivalence. Numerical completion-loss tests require PyTorch and Transformers; they are skipped when these packages are absent. Full GPU training is validated by the preserved completed run, not by local CPU tests.
 
-## Next experiments
+## Final evaluation in progress
 
-1. **Inspect errors first.** Compare base and adapted responses claim by claim and identify the fields responsible for the F1 decline, including missing values, object identifiers, and categorical choices. Record conclusions before changing the dataset.
-2. **Broaden and review training data.** Add distinct narrative styles, ambiguous or missing facts, varied object counts, and examples with no insured objects. Review narrative/answer agreement manually. Keep new data independent of the benchmark.
-3. **Improve validation.** Hold out template families or narrative styles so checkpoint selection measures something closer to generalization. Reserve a larger independent evaluation set before repeated tuning; do not optimize on the same 30 claims.
-4. **Run controlled ablations.** Compare data sources and sizes, learning rates, and training duration across seeds. Preserve prompts, decoding settings, and evaluation rules so observed differences can be attributed to the changes.
-5. **Quantify uncertainty and speed.** Add a paired bootstrap for model differences, inspect generated token counts, and repeat latency measurements under controlled conditions.
+The [final plan](final_to.md), [protocol](docs/final_protocol.md), and [runbook](docs/final_runbook.md) describe the next evaluation. An external Apache-2.0 synthetic source has supplied **50 unlabeled first-notice narratives** in `artifacts/final_eval/candidates.json`. The first automated audit found no exact or high 5-word-overlap matches with the original benchmark or either training corpus. These are **annotation candidates**, not a completed independent benchmark or new model result. They require narrative-grounded labels and review before the three models can be run on them.
 
-We expect these steps to reveal whether broader data and better validation improve extraction. Improvement remains an experimental question, not a promised outcome.
+The next order of work is: review and freeze labels, run all three conditions on the frozen set, analyze paired accuracy and errors, update cost and latency accounting, then publish the report and code demonstration. The old 30-claim scores and raw outputs remain the development checkpoint.
+
+See [final evaluation status](reports/final_eval/README.md) for the current gates. The configured OpenAI API account returned insufficient credits on an optional annotation-draft call; no final-set API inference was attempted. Qwen inference requires a CUDA machine, as in the completed experiments.

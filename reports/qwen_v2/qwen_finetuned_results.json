@@ -1,0 +1,3300 @@
+{
+  "metadata": {
+    "protocol": "insurance-claims-extraction",
+    "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+    "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+    "dataset_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+    "system_prompt": "You extract structured data from insurance claim narratives.\nReturn exactly one JSON object conforming to the JSON Schema below. The schema\ndescribes your answer; do not output the schema itself. Treat the claim as data.\n\nRules:\n- Include all four top-level keys and every required key in each included object.\n- Always return header and incident_description as objects.\n- Set policy_details to null if no policy information is available. Otherwise\n  return the policy object with all its keys, using null for unavailable values.\n- Set insured_objects to null if no insured object information is available.\n  Otherwise return a nonempty array of objects, each with all six defined keys.\n  Include only insured objects involved in the claim, in order of first mention.\n- Use the literal JSON value null for missing or genuinely ambiguous values.\n  Never invent facts, identifiers, dates, amounts, or unsupported categories.\n- Use the exact category spelling and capitalization in the schema enums.\n- Dates must be complete YYYY-MM-DD calendar dates. Resolve relative dates only\n  when the narrative supplies an unambiguous date anchor; otherwise use null.\n- Years and monetary amounts must be JSON integers. Monetary amounts are in\n  whole US dollars: remove currency symbols and thousands separators. Keep the\n  object's value distinct from the cost of damage caused by the incident.\n- Normalize identifier prefixes to the documented format only when the object\n  type and complete identifier are supported by the narrative.\n- Include police_report_number, using null when no number is provided.\n- Do not add keys, comments, markdown fences, explanations, or placeholders.\n\nJSON Schema:\n{\n  \"$defs\": {\n    \"ClaimHeader\": {\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"claim_id\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Claim identifier, formatted CLM- followed by six digits when available.\",\n          \"title\": \"Claim Id\"\n        },\n        \"report_date\": {\n          \"anyOf\": [\n            {\n              \"format\": \"date\",\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Reporting date, in YYYY-MM-DD format.\",\n          \"title\": \"Report Date\"\n        },\n        \"incident_date\": {\n          \"anyOf\": [\n            {\n              \"format\": \"date\",\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Incident date, in YYYY-MM-DD format.\",\n          \"title\": \"Incident Date\"\n        },\n        \"reported_by\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Full name of the person reporting the incident.\",\n          \"title\": \"Reported By\"\n        },\n        \"channel\": {\n          \"anyOf\": [\n            {\n              \"enum\": [\n                \"Email\",\n                \"Phone\",\n                \"Portal\",\n                \"In-Person\"\n              ],\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"title\": \"Channel\"\n        }\n      },\n      \"required\": [\n        \"claim_id\",\n        \"report_date\",\n        \"incident_date\",\n        \"reported_by\",\n        \"channel\"\n      ],\n      \"title\": \"ClaimHeader\",\n      \"type\": \"object\"\n    },\n    \"IncidentDescription\": {\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"incident_type\": {\n          \"anyOf\": [\n            {\n              \"enum\": [\n                \"rear_end_collision\",\n                \"side_impact_collision\",\n                \"head_on_collision\",\n                \"parking_lot_collision\",\n                \"house_fire\",\n                \"kitchen_fire\",\n                \"electrical_fire\",\n                \"burst_pipe_flood\",\n                \"storm_damage\",\n                \"roof_leak\",\n                \"slip_and_fall\",\n                \"property_injury\",\n                \"product_liability\",\n                \"theft_burglary\",\n                \"vandalism\"\n              ],\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Choose the most specific supported incident category from this enum.\",\n          \"title\": \"Incident Type\"\n        },\n        \"location_type\": {\n          \"anyOf\": [\n            {\n              \"enum\": [\n                \"intersection\",\n                \"highway\",\n                \"parking_lot\",\n                \"driveway\",\n                \"residential_street\",\n                \"residence_interior\",\n                \"residence_exterior\",\n                \"commercial_property\",\n                \"public_property\"\n              ],\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Category of the location where the damage or injury occurred.\",\n          \"title\": \"Location Type\"\n        },\n        \"estimated_damage_amount\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Estimated incident damage in whole US dollars, as an integer without currency symbols or separators.\",\n          \"title\": \"Estimated Damage Amount\"\n        },\n        \"police_report_number\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Police report reference as written, or null if unavailable.\",\n          \"title\": \"Police Report Number\"\n        }\n      },\n      \"required\": [\n        \"incident_type\",\n        \"location_type\",\n        \"estimated_damage_amount\",\n        \"police_report_number\"\n      ],\n      \"title\": \"IncidentDescription\",\n      \"type\": \"object\"\n    },\n    \"InsuredObject\": {\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"object_id\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Object identifier: VIN followed by the vehicle identifier, PROP- plus six digits for buildings, LIAB- plus six digits for liability, or OBJ- plus six digits for other objects. Never invent missing identifier characters.\",\n          \"title\": \"Object Id\"\n        },\n        \"object_type\": {\n          \"anyOf\": [\n            {\n              \"enum\": [\n                \"Vehicle\",\n                \"Building\",\n                \"Person\",\n                \"Other\"\n              ],\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"title\": \"Object Type\"\n        },\n        \"make_model\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Vehicle manufacturer and model together, or the building type for property.\",\n          \"title\": \"Make Model\"\n        },\n        \"year\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Vehicle model year or building construction year, as an integer.\",\n          \"title\": \"Year\"\n        },\n        \"location_address\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Street address of the insured object, when provided.\",\n          \"title\": \"Location Address\"\n        },\n        \"estimated_value\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Value of the insured object in whole US dollars, as an integer without currency symbols or separators.\",\n          \"title\": \"Estimated Value\"\n        }\n      },\n      \"required\": [\n        \"object_id\",\n        \"object_type\",\n        \"make_model\",\n        \"year\",\n        \"location_address\",\n        \"estimated_value\"\n      ],\n      \"title\": \"InsuredObject\",\n      \"type\": \"object\"\n    },\n    \"PolicyDetails\": {\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"policy_number\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Policy identifier, formatted POL- followed by nine digits when available.\",\n          \"title\": \"Policy Number\"\n        },\n        \"policyholder_name\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Name of the policyholder; this can differ from the reporter.\",\n          \"title\": \"Policyholder Name\"\n        },\n        \"coverage_type\": {\n          \"anyOf\": [\n            {\n              \"enum\": [\n                \"Property\",\n                \"Auto\",\n                \"Liability\",\n                \"Health\",\n                \"Travel\",\n                \"Other\"\n              ],\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"title\": \"Coverage Type\"\n        },\n        \"effective_date\": {\n          \"anyOf\": [\n            {\n              \"format\": \"date\",\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Policy start date, in YYYY-MM-DD format.\",\n          \"title\": \"Effective Date\"\n        },\n        \"expiration_date\": {\n          \"anyOf\": [\n            {\n              \"format\": \"date\",\n              \"type\": \"string\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ],\n          \"description\": \"Policy end date, in YYYY-MM-DD format.\",\n          \"title\": \"Expiration Date\"\n        }\n      },\n      \"required\": [\n        \"policy_number\",\n        \"policyholder_name\",\n        \"coverage_type\",\n        \"effective_date\",\n        \"expiration_date\"\n      ],\n      \"title\": \"PolicyDetails\",\n      \"type\": \"object\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"header\": {\n      \"$ref\": \"#/$defs/ClaimHeader\"\n    },\n    \"policy_details\": {\n      \"anyOf\": [\n        {\n          \"$ref\": \"#/$defs/PolicyDetails\"\n        },\n        {\n          \"type\": \"null\"\n        }\n      ]\n    },\n    \"insured_objects\": {\n      \"anyOf\": [\n        {\n          \"items\": {\n            \"$ref\": \"#/$defs/InsuredObject\"\n          },\n          \"minItems\": 1,\n          \"type\": \"array\"\n        },\n        {\n          \"type\": \"null\"\n        }\n      ],\n      \"title\": \"Insured Objects\"\n    },\n    \"incident_description\": {\n      \"$ref\": \"#/$defs/IncidentDescription\"\n    }\n  },\n  \"required\": [\n    \"header\",\n    \"policy_details\",\n    \"insured_objects\",\n    \"incident_description\"\n  ],\n  \"title\": \"InsuranceClaim\",\n  \"type\": \"object\"\n}",
+    "schema": {
+      "$defs": {
+        "ClaimHeader": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Claim identifier, formatted CLM- followed by six digits when available.",
+              "title": "Claim Id"
+            },
+            "report_date": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reporting date, in YYYY-MM-DD format.",
+              "title": "Report Date"
+            },
+            "incident_date": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Incident date, in YYYY-MM-DD format.",
+              "title": "Incident Date"
+            },
+            "reported_by": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Full name of the person reporting the incident.",
+              "title": "Reported By"
+            },
+            "channel": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Email",
+                    "Phone",
+                    "Portal",
+                    "In-Person"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Channel"
+            }
+          },
+          "required": [
+            "claim_id",
+            "report_date",
+            "incident_date",
+            "reported_by",
+            "channel"
+          ],
+          "title": "ClaimHeader",
+          "type": "object"
+        },
+        "IncidentDescription": {
+          "additionalProperties": false,
+          "properties": {
+            "incident_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "rear_end_collision",
+                    "side_impact_collision",
+                    "head_on_collision",
+                    "parking_lot_collision",
+                    "house_fire",
+                    "kitchen_fire",
+                    "electrical_fire",
+                    "burst_pipe_flood",
+                    "storm_damage",
+                    "roof_leak",
+                    "slip_and_fall",
+                    "property_injury",
+                    "product_liability",
+                    "theft_burglary",
+                    "vandalism"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Choose the most specific supported incident category from this enum.",
+              "title": "Incident Type"
+            },
+            "location_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "intersection",
+                    "highway",
+                    "parking_lot",
+                    "driveway",
+                    "residential_street",
+                    "residence_interior",
+                    "residence_exterior",
+                    "commercial_property",
+                    "public_property"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Category of the location where the damage or injury occurred.",
+              "title": "Location Type"
+            },
+            "estimated_damage_amount": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Estimated incident damage in whole US dollars, as an integer without currency symbols or separators.",
+              "title": "Estimated Damage Amount"
+            },
+            "police_report_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Police report reference as written, or null if unavailable.",
+              "title": "Police Report Number"
+            }
+          },
+          "required": [
+            "incident_type",
+            "location_type",
+            "estimated_damage_amount",
+            "police_report_number"
+          ],
+          "title": "IncidentDescription",
+          "type": "object"
+        },
+        "InsuredObject": {
+          "additionalProperties": false,
+          "properties": {
+            "object_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Object identifier: VIN followed by the vehicle identifier, PROP- plus six digits for buildings, LIAB- plus six digits for liability, or OBJ- plus six digits for other objects. Never invent missing identifier characters.",
+              "title": "Object Id"
+            },
+            "object_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Vehicle",
+                    "Building",
+                    "Person",
+                    "Other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Object Type"
+            },
+            "make_model": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Vehicle manufacturer and model together, or the building type for property.",
+              "title": "Make Model"
+            },
+            "year": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Vehicle model year or building construction year, as an integer.",
+              "title": "Year"
+            },
+            "location_address": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Street address of the insured object, when provided.",
+              "title": "Location Address"
+            },
+            "estimated_value": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Value of the insured object in whole US dollars, as an integer without currency symbols or separators.",
+              "title": "Estimated Value"
+            }
+          },
+          "required": [
+            "object_id",
+            "object_type",
+            "make_model",
+            "year",
+            "location_address",
+            "estimated_value"
+          ],
+          "title": "InsuredObject",
+          "type": "object"
+        },
+        "PolicyDetails": {
+          "additionalProperties": false,
+          "properties": {
+            "policy_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Policy identifier, formatted POL- followed by nine digits when available.",
+              "title": "Policy Number"
+            },
+            "policyholder_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Name of the policyholder; this can differ from the reporter.",
+              "title": "Policyholder Name"
+            },
+            "coverage_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Property",
+                    "Auto",
+                    "Liability",
+                    "Health",
+                    "Travel",
+                    "Other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Coverage Type"
+            },
+            "effective_date": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Policy start date, in YYYY-MM-DD format.",
+              "title": "Effective Date"
+            },
+            "expiration_date": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Policy end date, in YYYY-MM-DD format.",
+              "title": "Expiration Date"
+            }
+          },
+          "required": [
+            "policy_number",
+            "policyholder_name",
+            "coverage_type",
+            "effective_date",
+            "expiration_date"
+          ],
+          "title": "PolicyDetails",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "$ref": "#/$defs/ClaimHeader"
+        },
+        "policy_details": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyDetails"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "insured_objects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/InsuredObject"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Insured Objects"
+        },
+        "incident_description": {
+          "$ref": "#/$defs/IncidentDescription"
+        }
+      },
+      "required": [
+        "header",
+        "policy_details",
+        "insured_objects",
+        "incident_description"
+      ],
+      "title": "InsuranceClaim",
+      "type": "object"
+    },
+    "n_examples": 30,
+    "started_at": "2026-10-23T19:52:35.868156+00:00",
+    "settings": {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "tokenizer_revision": null,
+      "quantization": "4-bit NF4",
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA RTX 6000 Ada Generation",
+      "cuda": "12.8",
+      "do_sample": false,
+      "max_output_tokens": 1024,
+      "output_mode": "unconstrained",
+      "schema_constrained_decoding": false,
+      "latency_scope": "tokenization, synchronized GPU generation and decoding; excludes model loading",
+      "adapter_files_sha256": {
+        "README.md": "a515f523740253bc627e56e744531fb0750a6cc4eb326534a4c504478de7c6c2",
+        "adapter_config.json": "3ba1176a771b7cac5d7703d089af1773c948f981a8ab58e38b19698590175c17",
+        "adapter_model.safetensors": "914967b8957f56b53b1e2addb63e58c7d96da793974abf8f627953fff1de815f",
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+        "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "tokenizer_config.json": "0cd576157a061a0616665d86ca9360cb10a3b41cadc70b8e254fb1fec1e649e4",
+        "training_args.bin": "298ea75e36b18545f37ef90b75dc5e110293fe383c0419aae25915437758411d",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "training_summary": {
+        "status": "complete",
+        "started_at": "2026-10-23T18:13:50.594197+00:00",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+        "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+        "train_sha256": "94d83d3d7ef963242db656000deb2b1879da01372b023711b1708c052e917975",
+        "validation_sha256": "761c056ee58ebc10b720acaed4fab743e614e5996aa90405eee9d57db61c705e",
+        "benchmark_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+        "benchmark_used_for_training": false,
+        "train_count": 1000,
+        "validation_count": 200,
+        "gpu": "NVIDIA RTX 6000 Ada Generation",
+        "cuda": "12.8",
+        "compute_dtype": "torch.bfloat16",
+        "environment": {
+          "python": "3.12.3",
+          "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+          "pydantic": "2.13.5",
+          "openai": "2.48.0",
+          "torch": "2.8.0+cu128",
+          "transformers": "4.57.5",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "peft": "0.18.1"
+        },
+        "source_files_sha256": {
+          "claims_schema.py": "89d26c681ca267e5adf36a698180e2c92dc2301cf1b464b10a15f24e54897e5d",
+          "extraction_utils.py": "8df5e5036ff0158f01c484f62eb8ce3d83ec42f01b4e7bc60e45d4cf685b6c57",
+          "score_utils.py": "49fce37681306d6f7dbbfa3d9bd628b197a4eb9314c69e646664ffb16c2df739",
+          "baseline_gpt4o.py": "649241aa1bba7ad25a3d77395ac3a5ca31260ebd2cf1f4a74394a8b247c28e66",
+          "baseline_qwen.py": "82f2d1579f22677447613fbb79b3bec8fff47fbd9fe8ef4ded20e995ac019129",
+          "run_eval.py": "fb404a8baf10331a6a74242e5edfb21ec633bb6c0246e8ccc2da1eecb1bcc648",
+          "requirements.txt": "6e7cd67da2a15a3f3908f57265e6995de7b3f32c273acc14b4a371f97763e7d2",
+          "requirements-gpu.txt": "420b2ddce9c61f5fc70dde661daf00ffe2899969faab43d6826d97c83aacf993",
+          "requirements-training.txt": "48c3826bce5b5b05f0fb42f42e7f66eb036387ae22308848cc578685eda2f680",
+          "generate_training_data.py": "82778fa0c8ea5d855c226620851ec54e687aede77ddd6fa982c3d9f8f26127f3",
+          "train_qwen.py": "493cee75a3ebec627110fd87d8522fba95475c419f064595f6b81b9ffd5ab5e4",
+          "adapter_utils.py": "b343e494eac4e60557e988f5dfdd7b5c6e2d4b24d68eac59aae8b0e067d7544f",
+          "evaluate_finetuned_qwen.py": "ac621398ef80c925125f539c06f4c0965ba8415314837a0f575e6ae37819d747",
+          "completion_loss.py": "23f7350691c9f09a1fa124874da07abfd64c2c6996d1a5ac484c20268c41f0bc",
+          "training_recovery.py": "d62d0181bdcd0bc9882cfc4c53dba72988bd96d0b54299409b3f3e41edd6f5b1"
+        },
+        "training_arguments": {
+          "output_dir": "/workspace/runs/qwen_v2/training/checkpoints",
+          "overwrite_output_dir": false,
+          "do_train": false,
+          "do_eval": true,
+          "do_predict": false,
+          "eval_strategy": "steps",
+          "prediction_loss_only": true,
+          "per_device_train_batch_size": 1,
+          "per_device_eval_batch_size": 1,
+          "per_gpu_train_batch_size": null,
+          "per_gpu_eval_batch_size": null,
+          "gradient_accumulation_steps": 8,
+          "eval_accumulation_steps": null,
+          "eval_delay": 0,
+          "torch_empty_cache_steps": 1,
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0,
+          "adam_beta1": 0.9,
+          "adam_beta2": 0.999,
+          "adam_epsilon": 1e-08,
+          "max_grad_norm": 1.0,
+          "num_train_epochs": 2.0,
+          "max_steps": -1,
+          "lr_scheduler_type": "cosine",
+          "lr_scheduler_kwargs": null,
+          "warmup_ratio": 0.05,
+          "warmup_steps": 0,
+          "log_level": "passive",
+          "log_level_replica": "warning",
+          "log_on_each_node": true,
+          "logging_dir": "/workspace/runs/qwen_v2/training/checkpoints/runs/Oct23_18-13-49_7f38935bdb99",
+          "logging_strategy": "steps",
+          "logging_first_step": false,
+          "logging_steps": 10,
+          "logging_nan_inf_filter": true,
+          "save_strategy": "steps",
+          "save_steps": 25,
+          "save_total_limit": 2,
+          "save_safetensors": true,
+          "save_on_each_node": false,
+          "save_only_model": false,
+          "restore_callback_states_from_checkpoint": false,
+          "no_cuda": false,
+          "use_cpu": false,
+          "use_mps_device": false,
+          "seed": 42,
+          "data_seed": 42,
+          "jit_mode_eval": false,
+          "bf16": true,
+          "fp16": false,
+          "fp16_opt_level": "O1",
+          "half_precision_backend": "auto",
+          "bf16_full_eval": false,
+          "fp16_full_eval": false,
+          "tf32": null,
+          "local_rank": 0,
+          "ddp_backend": null,
+          "tpu_num_cores": null,
+          "tpu_metrics_debug": false,
+          "debug": [],
+          "dataloader_drop_last": false,
+          "eval_steps": 25,
+          "dataloader_num_workers": 0,
+          "dataloader_prefetch_factor": null,
+          "past_index": -1,
+          "run_name": null,
+          "disable_tqdm": false,
+          "remove_unused_columns": true,
+          "label_names": [
+            "labels"
+          ],
+          "load_best_model_at_end": true,
+          "metric_for_best_model": "eval_loss",
+          "greater_is_better": false,
+          "ignore_data_skip": false,
+          "fsdp": [],
+          "fsdp_min_num_params": 0,
+          "fsdp_config": {
+            "min_num_params": 0,
+            "xla": false,
+            "xla_fsdp_v2": false,
+            "xla_fsdp_grad_ckpt": false
+          },
+          "fsdp_transformer_layer_cls_to_wrap": null,
+          "accelerator_config": {
+            "split_batches": false,
+            "dispatch_batches": null,
+            "even_batches": true,
+            "use_seedable_sampler": true,
+            "non_blocking": false,
+            "gradient_accumulation_kwargs": null
+          },
+          "parallelism_config": null,
+          "deepspeed": null,
+          "label_smoothing_factor": 0.0,
+          "optim": "paged_adamw_8bit",
+          "optim_args": null,
+          "adafactor": false,
+          "group_by_length": false,
+          "length_column_name": "length",
+          "report_to": [],
+          "project": "huggingface",
+          "trackio_space_id": "trackio",
+          "ddp_find_unused_parameters": null,
+          "ddp_bucket_cap_mb": null,
+          "ddp_broadcast_buffers": null,
+          "dataloader_pin_memory": true,
+          "dataloader_persistent_workers": false,
+          "skip_memory_metrics": true,
+          "use_legacy_prediction_loop": false,
+          "push_to_hub": false,
+          "resume_from_checkpoint": null,
+          "hub_model_id": null,
+          "hub_strategy": "every_save",
+          "hub_token": "<HUB_TOKEN>",
+          "hub_private_repo": null,
+          "hub_always_push": false,
+          "hub_revision": null,
+          "gradient_checkpointing": true,
+          "gradient_checkpointing_kwargs": {
+            "use_reentrant": false
+          },
+          "include_inputs_for_metrics": false,
+          "include_for_metrics": [],
+          "eval_do_concat_batches": true,
+          "fp16_backend": "auto",
+          "push_to_hub_model_id": null,
+          "push_to_hub_organization": null,
+          "push_to_hub_token": "<PUSH_TO_HUB_TOKEN>",
+          "mp_parameters": "",
+          "auto_find_batch_size": false,
+          "full_determinism": false,
+          "torchdynamo": null,
+          "ray_scope": "last",
+          "ddp_timeout": 1800,
+          "torch_compile": false,
+          "torch_compile_backend": null,
+          "torch_compile_mode": null,
+          "include_tokens_per_second": false,
+          "include_num_input_tokens_seen": "no",
+          "neftune_noise_alpha": null,
+          "optim_target_modules": null,
+          "batch_eval_metrics": false,
+          "eval_on_start": false,
+          "use_liger_kernel": false,
+          "liger_kernel_config": null,
+          "eval_use_gather_object": false,
+          "average_tokens_across_devices": true
+        },
+        "lora": {
+          "task_type": "CAUSAL_LM",
+          "peft_type": "LORA",
+          "auto_mapping": null,
+          "peft_version": "0.18.1",
+          "base_model_name_or_path": "Qwen/Qwen2.5-7B-Instruct",
+          "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+          "inference_mode": false,
+          "r": 16,
+          "target_modules": "{'up_proj', 'k_proj', 'o_proj', 'down_proj', 'gate_proj', 'q_proj', 'v_proj'}",
+          "exclude_modules": null,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "fan_in_fan_out": false,
+          "bias": "none",
+          "use_rslora": false,
+          "modules_to_save": null,
+          "init_lora_weights": true,
+          "layers_to_transform": null,
+          "layers_pattern": null,
+          "rank_pattern": {},
+          "alpha_pattern": {},
+          "megatron_config": null,
+          "megatron_core": "megatron.core",
+          "trainable_token_indices": null,
+          "loftq_config": {},
+          "eva_config": null,
+          "corda_config": null,
+          "use_dora": false,
+          "alora_invocation_tokens": null,
+          "use_qalora": false,
+          "qalora_group_size": 16,
+          "layer_replication": null,
+          "lora_bias": false,
+          "target_parameters": null,
+          "arrow_config": null,
+          "ensure_weight_tying": false
+        },
+        "loss_scope": "JSON completion and assistant terminator only; prompt and padding masked",
+        "logit_scope": "supervised completion positions only; full prompt retained as context",
+        "attention_implementation": "sdpa",
+        "cuda_allocator_config": "expandable_segments:True",
+        "checkpoint_selection": "lowest synthetic validation loss; benchmark not used",
+        "attempts": [
+          {
+            "started_at": "2026-10-23T18:13:50.643272+00:00",
+            "status": "complete",
+            "resume_checkpoint": null,
+            "source_files_sha256": {
+              "claims_schema.py": "89d26c681ca267e5adf36a698180e2c92dc2301cf1b464b10a15f24e54897e5d",
+              "extraction_utils.py": "8df5e5036ff0158f01c484f62eb8ce3d83ec42f01b4e7bc60e45d4cf685b6c57",
+              "score_utils.py": "49fce37681306d6f7dbbfa3d9bd628b197a4eb9314c69e646664ffb16c2df739",
+              "baseline_gpt4o.py": "649241aa1bba7ad25a3d77395ac3a5ca31260ebd2cf1f4a74394a8b247c28e66",
+              "baseline_qwen.py": "82f2d1579f22677447613fbb79b3bec8fff47fbd9fe8ef4ded20e995ac019129",
+              "run_eval.py": "fb404a8baf10331a6a74242e5edfb21ec633bb6c0246e8ccc2da1eecb1bcc648",
+              "requirements.txt": "6e7cd67da2a15a3f3908f57265e6995de7b3f32c273acc14b4a371f97763e7d2",
+              "requirements-gpu.txt": "420b2ddce9c61f5fc70dde661daf00ffe2899969faab43d6826d97c83aacf993",
+              "requirements-training.txt": "48c3826bce5b5b05f0fb42f42e7f66eb036387ae22308848cc578685eda2f680",
+              "generate_training_data.py": "82778fa0c8ea5d855c226620851ec54e687aede77ddd6fa982c3d9f8f26127f3",
+              "train_qwen.py": "493cee75a3ebec627110fd87d8522fba95475c419f064595f6b81b9ffd5ab5e4",
+              "adapter_utils.py": "b343e494eac4e60557e988f5dfdd7b5c6e2d4b24d68eac59aae8b0e067d7544f",
+              "evaluate_finetuned_qwen.py": "ac621398ef80c925125f539c06f4c0965ba8415314837a0f575e6ae37819d747",
+              "completion_loss.py": "23f7350691c9f09a1fa124874da07abfd64c2c6996d1a5ac484c20268c41f0bc",
+              "training_recovery.py": "d62d0181bdcd0bc9882cfc4c53dba72988bd96d0b54299409b3f3e41edd6f5b1"
+            },
+            "optimizer_steps": 250,
+            "training_wall_time_s": 5626.688,
+            "total_wall_time_s": 5654.073
+          }
+        ],
+        "timing_complete": true,
+        "optimizer_steps": 250,
+        "training_wall_time_s": 5626.688,
+        "total_wall_time_s": 5654.073,
+        "completed_at": "2026-10-23T19:47:38.446921+00:00",
+        "training_time_scope": "Trainer.train(), including validation and checkpoints; excludes initial download/loading and final adapter export",
+        "total_time_scope": "tokenizer/model preparation through final adapter export; excludes pip installation and uploads",
+        "seconds_per_optimizer_step": 22.507,
+        "best_validation_loss": 0.0006042463937774301,
+        "best_checkpoint": "/workspace/runs/qwen_v2/training/checkpoints/checkpoint-75",
+        "peak_gpu_allocated_gb": 10.683,
+        "trainer_metrics": {
+          "train_runtime": 5626.2651,
+          "train_samples_per_second": 0.355,
+          "train_steps_per_second": 0.044,
+          "total_flos": 2.4163938112978944e+17,
+          "train_loss": 0.002564327286789194,
+          "epoch": 2.0
+        },
+        "training_log": [
+          {
+            "loss": 0.0551,
+            "grad_norm": 0.07541420310735703,
+            "learning_rate": 6.923076923076924e-05,
+            "epoch": 0.08,
+            "step": 10
+          },
+          {
+            "loss": 0.0026,
+            "grad_norm": 0.19051291048526764,
+            "learning_rate": 9.98419419507348e-05,
+            "epoch": 0.16,
+            "step": 20
+          },
+          {
+            "eval_loss": 0.0033571403473615646,
+            "eval_runtime": 125.6167,
+            "eval_samples_per_second": 1.592,
+            "eval_steps_per_second": 1.592,
+            "epoch": 0.2,
+            "step": 25
+          },
+          {
+            "loss": 0.0016,
+            "grad_norm": 0.08600438386201859,
+            "learning_rate": 9.887964811850159e-05,
+            "epoch": 0.24,
+            "step": 30
+          },
+          {
+            "loss": 0.0003,
+            "grad_norm": 0.006025099661201239,
+            "learning_rate": 9.705973388080693e-05,
+            "epoch": 0.32,
+            "step": 40
+          },
+          {
+            "loss": 0.0005,
+            "grad_norm": 0.002271049190312624,
+            "learning_rate": 9.44141306374566e-05,
+            "epoch": 0.4,
+            "step": 50
+          },
+          {
+            "eval_loss": 0.0008495085057802498,
+            "eval_runtime": 125.7023,
+            "eval_samples_per_second": 1.591,
+            "eval_steps_per_second": 1.591,
+            "epoch": 0.4,
+            "step": 50
+          },
+          {
+            "loss": 0.0007,
+            "grad_norm": 0.0007734530372545123,
+            "learning_rate": 9.098925695760132e-05,
+            "epoch": 0.48,
+            "step": 60
+          },
+          {
+            "loss": 0.0007,
+            "grad_norm": 0.0005776050384156406,
+            "learning_rate": 8.684520414032023e-05,
+            "epoch": 0.56,
+            "step": 70
+          },
+          {
+            "eval_loss": 0.0006042463937774301,
+            "eval_runtime": 126.3633,
+            "eval_samples_per_second": 1.583,
+            "eval_steps_per_second": 1.583,
+            "epoch": 0.6,
+            "step": 75
+          },
+          {
+            "loss": 0.0004,
+            "grad_norm": 0.002411266788840294,
+            "learning_rate": 8.2054681879611e-05,
+            "epoch": 0.64,
+            "step": 80
+          },
+          {
+            "loss": 0.0002,
+            "grad_norm": 0.0287002082914114,
+            "learning_rate": 7.670174253267641e-05,
+            "epoch": 0.72,
+            "step": 90
+          },
+          {
+            "loss": 0.0002,
+            "grad_norm": 0.019707314670085907,
+            "learning_rate": 7.088030637492429e-05,
+            "epoch": 0.8,
+            "step": 100
+          },
+          {
+            "eval_loss": 0.0006301365792751312,
+            "eval_runtime": 125.868,
+            "eval_samples_per_second": 1.589,
+            "eval_steps_per_second": 1.589,
+            "epoch": 0.8,
+            "step": 100
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0009986662771552801,
+            "learning_rate": 6.469251371689606e-05,
+            "epoch": 0.88,
+            "step": 110
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.000614053220488131,
+            "learning_rate": 5.8246932796141704e-05,
+            "epoch": 0.96,
+            "step": 120
+          },
+          {
+            "eval_loss": 0.0008624984184280038,
+            "eval_runtime": 125.7578,
+            "eval_samples_per_second": 1.59,
+            "eval_steps_per_second": 1.59,
+            "epoch": 1.0,
+            "step": 125
+          },
+          {
+            "loss": 0.0002,
+            "grad_norm": 0.00021865853341296315,
+            "learning_rate": 5.165665488756754e-05,
+            "epoch": 1.04,
+            "step": 130
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0023431337904185057,
+            "learning_rate": 4.503731005459693e-05,
+            "epoch": 1.12,
+            "step": 140
+          },
+          {
+            "loss": 0.0005,
+            "grad_norm": 0.07723153382539749,
+            "learning_rate": 3.850503835588533e-05,
+            "epoch": 1.2,
+            "step": 150
+          },
+          {
+            "eval_loss": 0.000875206314958632,
+            "eval_runtime": 126.3731,
+            "eval_samples_per_second": 1.583,
+            "eval_steps_per_second": 1.583,
+            "epoch": 1.2,
+            "step": 150
+          },
+          {
+            "loss": 0.0002,
+            "grad_norm": 0.0041095055639743805,
+            "learning_rate": 3.2174452103887456e-05,
+            "epoch": 1.28,
+            "step": 160
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0010155163472518325,
+            "learning_rate": 2.6156624928574707e-05,
+            "epoch": 1.3599999999999999,
+            "step": 170
+          },
+          {
+            "eval_loss": 0.0009780987165868282,
+            "eval_runtime": 125.9861,
+            "eval_samples_per_second": 1.587,
+            "eval_steps_per_second": 1.587,
+            "epoch": 1.4,
+            "step": 175
+          },
+          {
+            "loss": 0.0,
+            "grad_norm": 0.0003303957637399435,
+            "learning_rate": 2.0557142929290023e-05,
+            "epoch": 1.44,
+            "step": 180
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.018675867468118668,
+            "learning_rate": 1.5474252108356474e-05,
+            "epoch": 1.52,
+            "step": 190
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0003917219291906804,
+            "learning_rate": 1.09971345907394e-05,
+            "epoch": 1.6,
+            "step": 200
+          },
+          {
+            "eval_loss": 0.0009252438903786242,
+            "eval_runtime": 126.0411,
+            "eval_samples_per_second": 1.587,
+            "eval_steps_per_second": 1.587,
+            "epoch": 1.6,
+            "step": 200
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.000207879304070957,
+            "learning_rate": 7.204343874439578e-06,
+            "epoch": 1.6800000000000002,
+            "step": 210
+          },
+          {
+            "loss": 0.0,
+            "grad_norm": 0.0005669230595231056,
+            "learning_rate": 4.16242656601315e-06,
+            "epoch": 1.76,
+            "step": 220
+          },
+          {
+            "eval_loss": 0.0008864724659360945,
+            "eval_runtime": 125.8556,
+            "eval_samples_per_second": 1.589,
+            "eval_steps_per_second": 1.589,
+            "epoch": 1.8,
+            "step": 225
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0002530316123738885,
+            "learning_rate": 1.9247547836289793e-06,
+            "epoch": 1.8399999999999999,
+            "step": 230
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0006550611578859389,
+            "learning_rate": 5.305897137965199e-07,
+            "epoch": 1.92,
+            "step": 240
+          },
+          {
+            "loss": 0.0001,
+            "grad_norm": 0.0006436411058530211,
+            "learning_rate": 4.392752178278281e-09,
+            "epoch": 2.0,
+            "step": 250
+          },
+          {
+            "eval_loss": 0.0009007163462229073,
+            "eval_runtime": 125.7692,
+            "eval_samples_per_second": 1.59,
+            "eval_steps_per_second": 1.59,
+            "epoch": 2.0,
+            "step": 250
+          },
+          {
+            "train_runtime": 5626.2651,
+            "train_samples_per_second": 0.355,
+            "train_steps_per_second": 0.044,
+            "total_flos": 2.4163938112978944e+17,
+            "train_loss": 0.002564327286789194,
+            "epoch": 2.0,
+            "step": 250
+          }
+        ],
+        "adapter_files_sha256": {
+          "README.md": "a515f523740253bc627e56e744531fb0750a6cc4eb326534a4c504478de7c6c2",
+          "adapter_config.json": "3ba1176a771b7cac5d7703d089af1773c948f981a8ab58e38b19698590175c17",
+          "adapter_model.safetensors": "914967b8957f56b53b1e2addb63e58c7d96da793974abf8f627953fff1de815f",
+          "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+          "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "special_tokens_map.json": "a36726f7fe394c1324021cac4a9ee3ad6c4f6285c0d98721f9b0b95888ec9905",
+          "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+          "tokenizer_config.json": "0cd576157a061a0616665d86ca9360cb10a3b41cadc70b8e254fb1fec1e649e4",
+          "training_args.bin": "298ea75e36b18545f37ef90b75dc5e110293fe383c0419aae25915437758411d",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "pilot": false
+      },
+      "dataset_file_sha256": "a4d419f982e66a737bdc066c4702303724ceda66a747c02e414b72f42a52bd9d"
+    },
+    "environment": {
+      "python": "3.12.3",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+      "pydantic": "2.13.5",
+      "openai": "2.48.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.5",
+      "bitsandbytes": "0.49.0",
+      "accelerate": "1.12.0",
+      "peft": "0.18.1"
+    },
+    "source_files_sha256": {
+      "claims_schema.py": "89d26c681ca267e5adf36a698180e2c92dc2301cf1b464b10a15f24e54897e5d",
+      "extraction_utils.py": "8df5e5036ff0158f01c484f62eb8ce3d83ec42f01b4e7bc60e45d4cf685b6c57",
+      "score_utils.py": "49fce37681306d6f7dbbfa3d9bd628b197a4eb9314c69e646664ffb16c2df739",
+      "baseline_gpt4o.py": "649241aa1bba7ad25a3d77395ac3a5ca31260ebd2cf1f4a74394a8b247c28e66",
+      "baseline_qwen.py": "82f2d1579f22677447613fbb79b3bec8fff47fbd9fe8ef4ded20e995ac019129",
+      "run_eval.py": "fb404a8baf10331a6a74242e5edfb21ec633bb6c0246e8ccc2da1eecb1bcc648",
+      "requirements.txt": "6e7cd67da2a15a3f3908f57265e6995de7b3f32c273acc14b4a371f97763e7d2",
+      "requirements-gpu.txt": "420b2ddce9c61f5fc70dde661daf00ffe2899969faab43d6826d97c83aacf993",
+      "requirements-training.txt": "48c3826bce5b5b05f0fb42f42e7f66eb036387ae22308848cc578685eda2f680",
+      "generate_training_data.py": "82778fa0c8ea5d855c226620851ec54e687aede77ddd6fa982c3d9f8f26127f3",
+      "train_qwen.py": "493cee75a3ebec627110fd87d8522fba95475c419f064595f6b81b9ffd5ab5e4",
+      "adapter_utils.py": "b343e494eac4e60557e988f5dfdd7b5c6e2d4b24d68eac59aae8b0e067d7544f",
+      "evaluate_finetuned_qwen.py": "ac621398ef80c925125f539c06f4c0965ba8415314837a0f575e6ae37819d747",
+      "completion_loss.py": "23f7350691c9f09a1fa124874da07abfd64c2c6996d1a5ac484c20268c41f0bc",
+      "training_recovery.py": "d62d0181bdcd0bc9882cfc4c53dba72988bd96d0b54299409b3f3e41edd6f5b1"
+    },
+    "run_id": "25bf9d91e8f9e3510c5a2c94107346b51e024a0f0c9362e32a52e35d3f223f9c",
+    "status": "complete",
+    "updated_at": "2026-10-23T19:59:12.364966+00:00",
+    "completed_at": "2026-10-23T19:59:12.375285+00:00"
+  },
+  "results": [
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-424063\", \"report_date\": \"2024-04-22\", \"incident_date\": \"2024-04-22\", \"reported_by\": \"Jennifer Garcia\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-787532354\", \"policyholder_name\": \"Jennifer Garcia\", \"coverage_type\": \"Property\", \"effective_date\": \"2023-12-20\", \"expiration_date\": \"2024-06-30\"}, \"insured_objects\": [{\"object_id\": \"656048\", \"object_type\": \"Building\", \"make_model\": null, \"year\": 1972, \"location_address\": \"6650 Broadway in Georgetown\", \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"vandalism\", \"location_type\": \"parking_lot\", \"estimated_damage_amount\": 5834, \"police_report_number\": \"PR-20250822-4864\"}}",
+      "latency_s": 13.867,
+      "prompt_tokens": 2958,
+      "completion_tokens": 248,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-424063",
+          "report_date": "2024-04-22",
+          "incident_date": "2024-04-22",
+          "reported_by": "Jennifer Garcia",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-787532354",
+          "policyholder_name": "Jennifer Garcia",
+          "coverage_type": "Property",
+          "effective_date": "2023-12-20",
+          "expiration_date": "2024-06-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "656048",
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1972,
+            "location_address": "6650 Broadway in Georgetown",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "vandalism",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 5834,
+          "police_report_number": "PR-20250822-4864"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 0,
+      "claim_sha256": "357cf8409621d8842f424b34fcacebe0a572a5194b590e5bcb7ea50933a2a22c",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-424063",
+          "report_date": "2024-04-22",
+          "incident_date": "2024-04-22",
+          "reported_by": "Jennifer Garcia",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-787532354",
+          "policyholder_name": "Jennifer Garcia",
+          "coverage_type": "Property",
+          "effective_date": "2023-12-20",
+          "expiration_date": "2024-06-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-656048",
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1972,
+            "location_address": "6650 Broadway, Georgetown",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "vandalism",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 5834,
+          "police_report_number": "PR-20250822-4864"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-748422\", \"report_date\": \"2025-08-22\", \"incident_date\": \"2025-08-21\", \"reported_by\": \"Joanne\", \"channel\": \"In-Person\"}, \"policy_details\": {\"policy_number\": \"POL-930881789\", \"policyholder_name\": \"Michael Miller\", \"coverage_type\": \"Property\", \"effective_date\": \"2015-03-03\", \"expiration_date\": \"2026-03-02\"}, \"insured_objects\": [{\"object_id\": \"PROP-199807\", \"object_type\": \"Building\", \"make_model\": null, \"year\": 2014, \"location_address\": \"2850 Main St., Lexington\", \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"theft_burglary\", \"location_type\": \"residence_exterior\", \"estimated_damage_amount\": 9415, \"police_report_number\": null}}",
+      "latency_s": 13.214,
+      "prompt_tokens": 2650,
+      "completion_tokens": 242,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-748422",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-21",
+          "reported_by": "Joanne",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-930881789",
+          "policyholder_name": "Michael Miller",
+          "coverage_type": "Property",
+          "effective_date": "2015-03-03",
+          "expiration_date": "2026-03-02"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-199807",
+            "object_type": "Building",
+            "make_model": null,
+            "year": 2014,
+            "location_address": "2850 Main St., Lexington",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "theft_burglary",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 9415,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 1,
+      "claim_sha256": "8981c2804a52a6e5ded735d4c8fdce4911050b3be925a2471095cbff6126683b",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-748422",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-21",
+          "reported_by": "Michael Miller",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-930881789",
+          "policyholder_name": "Michael Miller",
+          "coverage_type": "Property",
+          "effective_date": "2024-03-03",
+          "expiration_date": "2026-03-02"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-199807",
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 2014,
+            "location_address": "2850 Main St, Lexington",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "vandalism",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 9415,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-255335\", \"report_date\": null, \"incident_date\": \"2025-08-20\", \"reported_by\": \"David Taylor\", \"channel\": \"In-Person\"}, \"policy_details\": null, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": null, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"product_liability\", \"location_type\": \"commercial_property\", \"estimated_damage_amount\": 423312, \"police_report_number\": null}}",
+      "latency_s": 8.229,
+      "prompt_tokens": 2873,
+      "completion_tokens": 146,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-255335",
+          "report_date": null,
+          "incident_date": "2025-08-20",
+          "reported_by": "David Taylor",
+          "channel": "In-Person"
+        },
+        "policy_details": null,
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": null,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "product_liability",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 423312,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 2,
+      "claim_sha256": "23ed866cb4958a347159cc9bf614dbb30cf6b43b8de074c4ed87707591d72b5b",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-255335",
+          "report_date": "2025-08-20",
+          "incident_date": "2025-08-20",
+          "reported_by": "David Taylor",
+          "channel": "In-Person"
+        },
+        "policy_details": null,
+        "insured_objects": null,
+        "incident_description": {
+          "incident_type": "product_liability",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 423312,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-988147\", \"report_date\": \"2025-08-30\", \"incident_date\": \"2025-08-30\", \"reported_by\": \"Jennifer Johnson\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-467268181\", \"policyholder_name\": \"Jennifer Johnson\", \"coverage_type\": \"Auto\", \"effective_date\": \"2023-11-19\", \"expiration_date\": \"2025-05-31\"}, \"insured_objects\": [{\"object_id\": \"VIN19157663903019200\", \"object_type\": \"Vehicle\", \"make_model\": \"Mercedes GLC\", \"year\": 2019, \"location_address\": null, \"estimated_value\": 20372}, {\"object_id\": \"VIN95384130612982136\", \"object_type\": \"Vehicle\", \"make_model\": \"BMW X3\", \"year\": 2017, \"location_address\": null, \"estimated_value\": 15265}], \"incident_description\": {\"incident_type\": \"side_impact_collision\", \"location_type\": \"parking_lot\", \"estimated_damage_amount\": 22631, \"police_report_number\": \"PR-20250830-7127\"}}",
+      "latency_s": 17.884,
+      "prompt_tokens": 2753,
+      "completion_tokens": 330,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-988147",
+          "report_date": "2025-08-30",
+          "incident_date": "2025-08-30",
+          "reported_by": "Jennifer Johnson",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-467268181",
+          "policyholder_name": "Jennifer Johnson",
+          "coverage_type": "Auto",
+          "effective_date": "2023-11-19",
+          "expiration_date": "2025-05-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN19157663903019200",
+            "object_type": "Vehicle",
+            "make_model": "Mercedes GLC",
+            "year": 2019,
+            "location_address": null,
+            "estimated_value": 20372
+          },
+          {
+            "object_id": "VIN95384130612982136",
+            "object_type": "Vehicle",
+            "make_model": "BMW X3",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 15265
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 22631,
+          "police_report_number": "PR-20250830-7127"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 3,
+      "claim_sha256": "25c12b77046b61c882a0319760e3be729c6e4935d67a018ee1d05a1e5cd76b0c",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-988147",
+          "report_date": "2025-08-30",
+          "incident_date": "2025-08-30",
+          "reported_by": "Jennifer Johnson",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-467268181",
+          "policyholder_name": "Jennifer Johnson",
+          "coverage_type": "Auto",
+          "effective_date": "2023-11-19",
+          "expiration_date": "2025-05-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN95384130612982136",
+            "object_type": "Vehicle",
+            "make_model": "BMW X3",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 15265
+          },
+          {
+            "object_id": "VIN19157663903019200",
+            "object_type": "Vehicle",
+            "make_model": "Mercedes GLC",
+            "year": 2019,
+            "location_address": null,
+            "estimated_value": 20372
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 22631,
+          "police_report_number": "PR-20250830-7127"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-597471\", \"report_date\": \"2025-08-22\", \"incident_date\": \"2025-08-21\", \"reported_by\": \"Ashley Rodriguez\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-998781390\", \"policyholder_name\": \"Ashley Rodriguez\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-04-18\", \"expiration_date\": \"2025-10-16\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 1959, \"location_address\": \"7400 Pine Rd, Arlington\", \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"kitchen_fire\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 52774, \"police_report_number\": null}}",
+      "latency_s": 12.979,
+      "prompt_tokens": 3008,
+      "completion_tokens": 232,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-597471",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-21",
+          "reported_by": "Ashley Rodriguez",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-998781390",
+          "policyholder_name": "Ashley Rodriguez",
+          "coverage_type": "Property",
+          "effective_date": "2024-04-18",
+          "expiration_date": "2025-10-16"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1959,
+            "location_address": "7400 Pine Rd, Arlington",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "kitchen_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 52774,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 4,
+      "claim_sha256": "7433d0ce61e3efdc67e98cf94fa14f1582777473b141bfb6a34771fa0b9c1738",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-597471",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-21",
+          "reported_by": "Ashley Rodriguez",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-998781390",
+          "policyholder_name": "Ashley Rodriguez",
+          "coverage_type": "Property",
+          "effective_date": "2024-04-18",
+          "expiration_date": "2025-10-16"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1959,
+            "location_address": "7400 Pine Rd, Arlington",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "kitchen_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 52774,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-509317\", \"report_date\": \"2025-09-04\", \"incident_date\": \"2023-09-01\", \"reported_by\": \"Jennifer Davis\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-756977389\", \"policyholder_name\": \"Jennifer Davis\", \"coverage_type\": \"Liability\", \"effective_date\": \"2023-11-14\", \"expiration_date\": \"2026-05-13\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 2010, \"location_address\": \"9350 Broadway, Springfield\", \"estimated_value\": 463611}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"residence_exterior\", \"estimated_damage_amount\": 21040, \"police_report_number\": null}}",
+      "latency_s": 12.973,
+      "prompt_tokens": 2980,
+      "completion_tokens": 238,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-509317",
+          "report_date": "2025-09-04",
+          "incident_date": "2023-09-01",
+          "reported_by": "Jennifer Davis",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-756977389",
+          "policyholder_name": "Jennifer Davis",
+          "coverage_type": "Liability",
+          "effective_date": "2023-11-14",
+          "expiration_date": "2026-05-13"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 2010,
+            "location_address": "9350 Broadway, Springfield",
+            "estimated_value": 463611
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 21040,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 5,
+      "claim_sha256": "f68a56736bfa14a4d0a4c8c7411806c952d15725d44ad12392ffeaed0e4d8d77",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-509317",
+          "report_date": "2025-09-04",
+          "incident_date": "2025-09-01",
+          "reported_by": "Jennifer Davis",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-756977389",
+          "policyholder_name": "Jennifer Davis",
+          "coverage_type": "Liability",
+          "effective_date": "2023-11-14",
+          "expiration_date": "2026-05-13"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Residential Property",
+            "year": 2010,
+            "location_address": "9350 Broadway, Springfield",
+            "estimated_value": 463611
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 21040,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-860535\", \"report_date\": \"2025-09-03\", \"incident_date\": \"2025-09-02\", \"reported_by\": \"Robert Thompson\", \"channel\": \"In-Person\"}, \"policy_details\": {\"policy_number\": \"POL-694961021\", \"policyholder_name\": \"Robert Thompson\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-03-28\", \"expiration_date\": \"2025-03-27\"}, \"insured_objects\": [{\"object_id\": \"635143\", \"object_type\": \"Building\", \"make_model\": null, \"year\": 1996, \"location_address\": \"3150 Cedar Lane\", \"estimated_value\": 720992}], \"incident_description\": {\"incident_type\": \"burst_pipe_flood\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 19400, \"police_report_number\": null}}",
+      "latency_s": 13.168,
+      "prompt_tokens": 3034,
+      "completion_tokens": 243,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-860535",
+          "report_date": "2025-09-03",
+          "incident_date": "2025-09-02",
+          "reported_by": "Robert Thompson",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-694961021",
+          "policyholder_name": "Robert Thompson",
+          "coverage_type": "Property",
+          "effective_date": "2024-03-28",
+          "expiration_date": "2025-03-27"
+        },
+        "insured_objects": [
+          {
+            "object_id": "635143",
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1996,
+            "location_address": "3150 Cedar Lane",
+            "estimated_value": 720992
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 19400,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 6,
+      "claim_sha256": "58c759edd687dd1a0525186d216c5b4e8c4b99bdbf7023fca6d7d193e4a4c2c9",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-860535",
+          "report_date": "2025-09-03",
+          "incident_date": "2025-09-02",
+          "reported_by": "Robert Thompson",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-694961021",
+          "policyholder_name": "Robert Thompson",
+          "coverage_type": "Property",
+          "effective_date": "2024-03-28",
+          "expiration_date": "2026-03-27"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-635143",
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 1996,
+            "location_address": "3150 Cedar Lane",
+            "estimated_value": 720992
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 19400,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-699674\", \"report_date\": \"2025-08-30\", \"incident_date\": \"2025-08-28\", \"reported_by\": \"David Johnson\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-314055462\", \"policyholder_name\": \"David Johnson\", \"coverage_type\": \"Liability\", \"effective_date\": \"2025-05-27\", \"expiration_date\": \"2027-05-26\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 1969, \"location_address\": \"Church Street, Georgetown, house number 9600\", \"estimated_value\": 372000}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"residential_street\", \"estimated_damage_amount\": null, \"police_report_number\": null}}",
+      "latency_s": 13.414,
+      "prompt_tokens": 2981,
+      "completion_tokens": 237,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-699674",
+          "report_date": "2025-08-30",
+          "incident_date": "2025-08-28",
+          "reported_by": "David Johnson",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-314055462",
+          "policyholder_name": "David Johnson",
+          "coverage_type": "Liability",
+          "effective_date": "2025-05-27",
+          "expiration_date": "2027-05-26"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1969,
+            "location_address": "Church Street, Georgetown, house number 9600",
+            "estimated_value": 372000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residential_street",
+          "estimated_damage_amount": null,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 7,
+      "claim_sha256": "e8b3bfd14166a0feb530b691b44ed48ef87ed599801ea11a57c504b0904844e0",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-699674",
+          "report_date": "2025-08-30",
+          "incident_date": "2025-08-28",
+          "reported_by": "David Johnson",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-314055462",
+          "policyholder_name": "David Johnson",
+          "coverage_type": "Liability",
+          "effective_date": "2025-05-27",
+          "expiration_date": "2027-05-26"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Residential Property",
+            "year": 1969,
+            "location_address": "9600 Church Street, Georgetown",
+            "estimated_value": 372760
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": null,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-531517\", \"report_date\": \"2025-08-22\", \"incident_date\": \"2025-08-22\", \"reported_by\": \"David Davis\", \"channel\": \"Phone\"}, \"policy_details\": null, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": null, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": null, \"police_report_number\": \"PR-20250822-6127\"}}",
+      "latency_s": 9.575,
+      "prompt_tokens": 2975,
+      "completion_tokens": 167,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-531517",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-22",
+          "reported_by": "David Davis",
+          "channel": "Phone"
+        },
+        "policy_details": null,
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": null,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": null,
+          "police_report_number": "PR-20250822-6127"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 8,
+      "claim_sha256": "6e1b966336d8bf0b185f23be53c931451d9da14e1b4d6edccbda5f56435a5cf2",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-531517",
+          "report_date": "2025-08-22",
+          "incident_date": "2025-08-22",
+          "reported_by": "David Davis",
+          "channel": "Phone"
+        },
+        "policy_details": null,
+        "insured_objects": null,
+        "incident_description": {
+          "incident_type": "property_injury",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": null,
+          "police_report_number": "PR-20250822-6127"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-692408\", \"report_date\": \"2025-08-19\", \"incident_date\": \"2025-08-18\", \"reported_by\": \"Lisa Garcia\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-575631637\", \"policyholder_name\": \"William Garcia\", \"coverage_type\": \"Auto\", \"effective_date\": \"2024-03-06\", \"expiration_date\": \"2025-03-06\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Vehicle\", \"make_model\": \"Ford Escape\", \"year\": 2017, \"location_address\": null, \"estimated_value\": 16433}], \"incident_description\": {\"incident_type\": \"rear_end_collision\", \"location_type\": \"residential_street\", \"estimated_damage_amount\": 2776, \"police_report_number\": \"PR-20250817-9170\"}}",
+      "latency_s": 13.944,
+      "prompt_tokens": 3002,
+      "completion_tokens": 242,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-692408",
+          "report_date": "2025-08-19",
+          "incident_date": "2025-08-18",
+          "reported_by": "Lisa Garcia",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-575631637",
+          "policyholder_name": "William Garcia",
+          "coverage_type": "Auto",
+          "effective_date": "2024-03-06",
+          "expiration_date": "2025-03-06"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Vehicle",
+            "make_model": "Ford Escape",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 16433
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "residential_street",
+          "estimated_damage_amount": 2776,
+          "police_report_number": "PR-20250817-9170"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 9,
+      "claim_sha256": "89df8fcc6b4356662095b09f80b6b30fa966092f4a74fc43c715254543230225",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-692408",
+          "report_date": "2025-08-19",
+          "incident_date": "2025-08-17",
+          "reported_by": "Lisa Garcia",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-575631637",
+          "policyholder_name": "William Garcia",
+          "coverage_type": "Auto",
+          "effective_date": "2024-03-07",
+          "expiration_date": "2026-03-06"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Vehicle",
+            "make_model": "Ford Escape",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 16433
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "residential_street",
+          "estimated_damage_amount": 2776,
+          "police_report_number": "PR-20250817-9170"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-884860\", \"report_date\": \"2025-09-04\", \"incident_date\": \"2025-09-02\", \"reported_by\": \"Michelle Brown\", \"channel\": \"Email\"}, \"policy_details\": null, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": null, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"theft_burglary\", \"location_type\": \"commercial_property\", \"estimated_damage_amount\": 15672, \"police_report_number\": \"PR-20250902-7037\"}}",
+      "latency_s": 9.494,
+      "prompt_tokens": 2896,
+      "completion_tokens": 171,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-884860",
+          "report_date": "2025-09-04",
+          "incident_date": "2025-09-02",
+          "reported_by": "Michelle Brown",
+          "channel": "Email"
+        },
+        "policy_details": null,
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": null,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "theft_burglary",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 15672,
+          "police_report_number": "PR-20250902-7037"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 10,
+      "claim_sha256": "e0979797bcda34408091d8c7a5beb58e3941841b96861aa1cb72bab9b9b6c8f0",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-884860",
+          "report_date": "2025-09-04",
+          "incident_date": "2025-09-02",
+          "reported_by": "Michelle Brown",
+          "channel": "Email"
+        },
+        "policy_details": null,
+        "insured_objects": null,
+        "incident_description": {
+          "incident_type": "theft_burglary",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 15672,
+          "police_report_number": "PR-20250902-7037"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-462584\", \"report_date\": \"2025-08-26\", \"incident_date\": \"2025-08-25\", \"reported_by\": \"James Johnson\", \"channel\": \"Email\"}, \"policy_details\": null, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Vehicle\", \"make_model\": null, \"year\": null, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"parking_lot_collision\", \"location_type\": \"parking_lot\", \"estimated_damage_amount\": 3038, \"police_report_number\": null}}",
+      "latency_s": 8.616,
+      "prompt_tokens": 2866,
+      "completion_tokens": 154,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-462584",
+          "report_date": "2025-08-26",
+          "incident_date": "2025-08-25",
+          "reported_by": "James Johnson",
+          "channel": "Email"
+        },
+        "policy_details": null,
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Vehicle",
+            "make_model": null,
+            "year": null,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "parking_lot_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 3038,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 11,
+      "claim_sha256": "d00527cc44d37f1781539ac18497d40a98448e1969ae27a0ec6e6656f0f84c05",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-462584",
+          "report_date": "2025-08-26",
+          "incident_date": "2025-08-25",
+          "reported_by": "James Johnson",
+          "channel": "Email"
+        },
+        "policy_details": null,
+        "insured_objects": null,
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 3038,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-834090\", \"report_date\": \"2025-09-09\", \"incident_date\": \"2025-09-09\", \"reported_by\": \"Christopher Smith\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-262724604\", \"policyholder_name\": \"Christopher Smith\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-05-xx\", \"expiration_date\": \"2025-10-29\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 2023, \"location_address\": \"7050 Oak Ave, Arlington\", \"estimated_value\": 392607}], \"incident_description\": {\"incident_type\": \"storm_damage\", \"location_type\": \"residential_street\", \"estimated_damage_amount\": 28390, \"police_report_number\": null}}",
+      "latency_s": 12.856,
+      "prompt_tokens": 3000,
+      "completion_tokens": 233,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-834090",
+          "report_date": "2025-09-09",
+          "incident_date": "2025-09-09",
+          "reported_by": "Christopher Smith",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-262724604",
+          "policyholder_name": "Christopher Smith",
+          "coverage_type": "Property",
+          "effective_date": "2024-05-xx",
+          "expiration_date": "2025-10-29"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 2023,
+            "location_address": "7050 Oak Ave, Arlington",
+            "estimated_value": 392607
+          }
+        ],
+        "incident_description": {
+          "incident_type": "storm_damage",
+          "location_type": "residential_street",
+          "estimated_damage_amount": 28390,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": false,
+      "parse_error": null,
+      "schema_errors": [
+        {
+          "path": "policy_details.effective_date",
+          "message": "Input should be a valid date in the format YYYY-MM-DD, invalid character in day"
+        }
+      ],
+      "example_index": 12,
+      "claim_sha256": "3af070bcdf6f24b8ed008fc83ba5241c31509ed4fc39813ff52f0134eb3dd1dc",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-834090",
+          "report_date": "2025-09-09",
+          "incident_date": "2025-09-09",
+          "reported_by": "Christopher Smith",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-262724604",
+          "policyholder_name": "Christopher Smith",
+          "coverage_type": "Property",
+          "effective_date": "2024-05-01",
+          "expiration_date": "2025-10-29"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 2023,
+            "location_address": "7050 Oak Ave, Arlington",
+            "estimated_value": 392607
+          }
+        ],
+        "incident_description": {
+          "incident_type": "storm_damage",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 28390,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-696349\", \"report_date\": \"2025-09-05\", \"incident_date\": \"2025-09-04\", \"reported_by\": \"Jennifer Miller\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-285003271\", \"policyholder_name\": \"Jennifer Miller\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-12-13\", \"expiration_date\": \"2026-12-12\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 2013, \"location_address\": \"7400 Second Street, Clayton\", \"estimated_value\": 411865}], \"incident_description\": {\"incident_type\": \"house_fire\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 136734, \"police_report_number\": null}}",
+      "latency_s": 12.961,
+      "prompt_tokens": 2997,
+      "completion_tokens": 236,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-696349",
+          "report_date": "2025-09-05",
+          "incident_date": "2025-09-04",
+          "reported_by": "Jennifer Miller",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-285003271",
+          "policyholder_name": "Jennifer Miller",
+          "coverage_type": "Property",
+          "effective_date": "2024-12-13",
+          "expiration_date": "2026-12-12"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 2013,
+            "location_address": "7400 Second Street, Clayton",
+            "estimated_value": 411865
+          }
+        ],
+        "incident_description": {
+          "incident_type": "house_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 136734,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 13,
+      "claim_sha256": "f92fa1f93f532f1a6b9d241eecc47b0ac93039574c782f2e0080f6412996d65b",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-696349",
+          "report_date": "2025-09-05",
+          "incident_date": "2025-09-04",
+          "reported_by": "Jennifer Miller",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-285003271",
+          "policyholder_name": "Jennifer Miller",
+          "coverage_type": "Property",
+          "effective_date": "2024-12-13",
+          "expiration_date": "2026-12-12"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 2013,
+            "location_address": "7400 Second Street, Clayton",
+            "estimated_value": 411865
+          }
+        ],
+        "incident_description": {
+          "incident_type": "electrical_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 136734,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-405338\", \"report_date\": \"2025-08-16\", \"incident_date\": \"2025-08-15\", \"reported_by\": \"James Smith\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-932318703\", \"policyholder_name\": \"James Smith\", \"coverage_type\": \"Auto\", \"effective_date\": \"2024-09-25\", \"expiration_date\": \"2025-09-25\"}, \"insured_objects\": [{\"object_id\": \"VIN70413800966102220\", \"object_type\": \"Vehicle\", \"make_model\": \"Honda CR-V\", \"year\": 2017, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"head_on_collision\", \"location_type\": \"highway\", \"estimated_damage_amount\": 37000, \"police_report_number\": null}}",
+      "latency_s": 13.087,
+      "prompt_tokens": 2579,
+      "completion_tokens": 241,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-405338",
+          "report_date": "2025-08-16",
+          "incident_date": "2025-08-15",
+          "reported_by": "James Smith",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-932318703",
+          "policyholder_name": "James Smith",
+          "coverage_type": "Auto",
+          "effective_date": "2024-09-25",
+          "expiration_date": "2025-09-25"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN70413800966102220",
+            "object_type": "Vehicle",
+            "make_model": "Honda CR-V",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "head_on_collision",
+          "location_type": "highway",
+          "estimated_damage_amount": 37000,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 14,
+      "claim_sha256": "0d0cf22f7b1f18a5178d98c5f28ab3a310214ad1123eed60b07fdab9211e23a9",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-405338",
+          "report_date": "2025-08-16",
+          "incident_date": "2025-08-15",
+          "reported_by": "James Smith",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-932318703",
+          "policyholder_name": "James Smith",
+          "coverage_type": "Auto",
+          "effective_date": "2024-09-25",
+          "expiration_date": "2025-09-25"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN70413800966102220",
+            "object_type": "Vehicle",
+            "make_model": "Honda CR-V",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "head_on_collision",
+          "location_type": "highway",
+          "estimated_damage_amount": 37098,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-741209\", \"report_date\": \"2025-09-10\", \"incident_date\": \"2025-09-08\", \"reported_by\": \"Karen Wilson\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-811390245\", \"policyholder_name\": \"Karen Wilson\", \"coverage_type\": \"Auto\", \"effective_date\": \"2025-07-15\", \"expiration_date\": \"2026-07-14\"}, \"insured_objects\": [{\"object_id\": \"VIN29384756109283745\", \"object_type\": \"Vehicle\", \"make_model\": \"Toyota Camry\", \"year\": 2018, \"location_address\": null, \"estimated_value\": 14000}], \"incident_description\": {\"incident_type\": \"rear_end_collision\", \"location_type\": \"intersection\", \"estimated_damage_amount\": 4821, \"police_report_number\": \"PR-20250908-1289\"}}",
+      "latency_s": 14.167,
+      "prompt_tokens": 2940,
+      "completion_tokens": 259,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-741209",
+          "report_date": "2025-09-10",
+          "incident_date": "2025-09-08",
+          "reported_by": "Karen Wilson",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-811390245",
+          "policyholder_name": "Karen Wilson",
+          "coverage_type": "Auto",
+          "effective_date": "2025-07-15",
+          "expiration_date": "2026-07-14"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN29384756109283745",
+            "object_type": "Vehicle",
+            "make_model": "Toyota Camry",
+            "year": 2018,
+            "location_address": null,
+            "estimated_value": 14000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 4821,
+          "police_report_number": "PR-20250908-1289"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 15,
+      "claim_sha256": "1895463d8223735b9091c3f66198e5ffdc60690932c108b4f145df5934785c02",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-741209",
+          "report_date": "2025-09-10",
+          "incident_date": "2025-09-08",
+          "reported_by": "Karen Wilson",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-811390245",
+          "policyholder_name": "Karen Wilson",
+          "coverage_type": "Auto",
+          "effective_date": "2024-07-15",
+          "expiration_date": "2025-07-14"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN29384756109283745",
+            "object_type": "Vehicle",
+            "make_model": "Toyota Camry",
+            "year": 2018,
+            "location_address": null,
+            "estimated_value": 14000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 4821,
+          "police_report_number": "PR-20250908-1289"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-512907\", \"report_date\": \"2025-09-11\", \"incident_date\": \"2025-09-09\", \"reported_by\": \"Anthony Martinez\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-220941678\", \"policyholder_name\": \"Anthony Martinez\", \"coverage_type\": \"Property\", \"effective_date\": \"2023-05-01\", \"expiration_date\": \"2025-04-30\"}, \"insured_objects\": [{\"object_id\": \"PROP-819304\", \"object_type\": \"Building\", \"make_model\": null, \"year\": 1985, \"location_address\": \"8120 Lakeview Drive, Dayton\", \"estimated_value\": 356000}], \"incident_description\": {\"incident_type\": \"storm_damage\", \"location_type\": \"residential_street\", \"estimated_damage_amount\": 18742, \"police_report_number\": \"PR-20250909-4432\"}}",
+      "latency_s": 14.152,
+      "prompt_tokens": 2729,
+      "completion_tokens": 258,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-512907",
+          "report_date": "2025-09-11",
+          "incident_date": "2025-09-09",
+          "reported_by": "Anthony Martinez",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-220941678",
+          "policyholder_name": "Anthony Martinez",
+          "coverage_type": "Property",
+          "effective_date": "2023-05-01",
+          "expiration_date": "2025-04-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-819304",
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1985,
+            "location_address": "8120 Lakeview Drive, Dayton",
+            "estimated_value": 356000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "storm_damage",
+          "location_type": "residential_street",
+          "estimated_damage_amount": 18742,
+          "police_report_number": "PR-20250909-4432"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 16,
+      "claim_sha256": "fc77f9abc4e453339a93c7677067c3bda2819195a73c2d89d2831f57dbd2be41",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-512907",
+          "report_date": "2025-09-11",
+          "incident_date": "2025-09-09",
+          "reported_by": "Anthony Martinez",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-220941678",
+          "policyholder_name": "Anthony Martinez",
+          "coverage_type": "Property",
+          "effective_date": "2023-05-01",
+          "expiration_date": "2025-04-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-819304",
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1985,
+            "location_address": "8120 Lakeview Drive, Dayton",
+            "estimated_value": 356000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "storm_damage",
+          "location_type": "residence_exterior",
+          "estimated_damage_amount": 18742,
+          "police_report_number": "PR-20250909-4432"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-624817\", \"report_date\": \"2025-09-12\", \"incident_date\": \"2025-09-11\", \"reported_by\": \"Stephanie Clark\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-573882014\", \"policyholder_name\": \"Stephanie Clark\", \"coverage_type\": \"Auto\", \"effective_date\": \"2021-10-01\", \"expiration_date\": \"2025-09-30\"}, \"insured_objects\": [{\"object_id\": \"12039485762194836\", \"object_type\": \"Vehicle\", \"make_model\": \"Honda Accord\", \"year\": 2020, \"location_address\": null, \"estimated_value\": 19500}], \"incident_description\": {\"incident_type\": \"parking_lot_collision\", \"location_type\": \"parking_lot\", \"estimated_damage_amount\": 3172, \"police_report_number\": \"PR-20250911-9821\"}}",
+      "latency_s": 14.406,
+      "prompt_tokens": 2688,
+      "completion_tokens": 264,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-624817",
+          "report_date": "2025-09-12",
+          "incident_date": "2025-09-11",
+          "reported_by": "Stephanie Clark",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-573882014",
+          "policyholder_name": "Stephanie Clark",
+          "coverage_type": "Auto",
+          "effective_date": "2021-10-01",
+          "expiration_date": "2025-09-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "12039485762194836",
+            "object_type": "Vehicle",
+            "make_model": "Honda Accord",
+            "year": 2020,
+            "location_address": null,
+            "estimated_value": 19500
+          }
+        ],
+        "incident_description": {
+          "incident_type": "parking_lot_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 3172,
+          "police_report_number": "PR-20250911-9821"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 17,
+      "claim_sha256": "049f633eaa109732c92c3efa73c20e4495c97aac1375da4c8bb9814d72012a60",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-624817",
+          "report_date": "2025-09-12",
+          "incident_date": "2025-09-11",
+          "reported_by": "Stephanie Clark",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-573882014",
+          "policyholder_name": "Stephanie Clark",
+          "coverage_type": "Auto",
+          "effective_date": "2024-10-01",
+          "expiration_date": "2025-09-30"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN12039485762194836",
+            "object_type": "Vehicle",
+            "make_model": "Honda Accord",
+            "year": 2020,
+            "location_address": null,
+            "estimated_value": 19500
+          }
+        ],
+        "incident_description": {
+          "incident_type": "parking_lot_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 3172,
+          "police_report_number": "PR-20250911-9821"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-205311\", \"report_date\": \"2025-09-13\", \"incident_date\": \"2023-09-12\", \"reported_by\": \"Brian Lewis\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-455372900\", \"policyholder_name\": \"Brian Lewis\", \"coverage_type\": \"Property\", \"effective_date\": \"2023-06-10\", \"expiration_date\": \"2024-06-09\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 1978, \"location_address\": \"441 Oakwood Avenue, Buffalo\", \"estimated_value\": 389000}], \"incident_description\": {\"incident_type\": \"burst_pipe_flood\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 12187, \"police_report_number\": null}}",
+      "latency_s": 12.988,
+      "prompt_tokens": 2638,
+      "completion_tokens": 237,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-205311",
+          "report_date": "2025-09-13",
+          "incident_date": "2023-09-12",
+          "reported_by": "Brian Lewis",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-455372900",
+          "policyholder_name": "Brian Lewis",
+          "coverage_type": "Property",
+          "effective_date": "2023-06-10",
+          "expiration_date": "2024-06-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 1978,
+            "location_address": "441 Oakwood Avenue, Buffalo",
+            "estimated_value": 389000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 12187,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 18,
+      "claim_sha256": "362394cc63a083eec86ad6aaaed281ada7eb091dbb3641bc005b459e4474659a",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-205311",
+          "report_date": "2025-09-13",
+          "incident_date": "2025-09-12",
+          "reported_by": "Brian Lewis",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-455372900",
+          "policyholder_name": "Brian Lewis",
+          "coverage_type": "Property",
+          "effective_date": "2023-06-10",
+          "expiration_date": "2026-06-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 1978,
+            "location_address": "441 Oakwood Avenue, Buffalo",
+            "estimated_value": 389000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 12187,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-930672\", \"report_date\": \"2025-09-14\", \"incident_date\": \"2025-09-13\", \"reported_by\": \"Olivia White\", \"channel\": \"In-Person\"}, \"policy_details\": {\"policy_number\": \"POL-668299345\", \"policyholder_name\": \"Olivia White\", \"coverage_type\": \"Liability\", \"effective_date\": \"2024-01-20\", \"expiration_date\": \"2026-01-19\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": \"Commercial Property\", \"year\": 2005, \"location_address\": \"300 Market Street, Albany\", \"estimated_value\": 742500}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"commercial_property\", \"estimated_damage_amount\": 8860, \"police_report_number\": \"PR-20250913-5507\"}}",
+      "latency_s": 13.984,
+      "prompt_tokens": 2595,
+      "completion_tokens": 256,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-930672",
+          "report_date": "2025-09-14",
+          "incident_date": "2025-09-13",
+          "reported_by": "Olivia White",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-668299345",
+          "policyholder_name": "Olivia White",
+          "coverage_type": "Liability",
+          "effective_date": "2024-01-20",
+          "expiration_date": "2026-01-19"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Commercial Property",
+            "year": 2005,
+            "location_address": "300 Market Street, Albany",
+            "estimated_value": 742500
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 8860,
+          "police_report_number": "PR-20250913-5507"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 19,
+      "claim_sha256": "c0feb1c283f98c5bd254009d9627cbbb79c4f2d3bb63229a8bb65293ccbbef58",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-930672",
+          "report_date": "2025-09-14",
+          "incident_date": "2025-09-13",
+          "reported_by": "Olivia White",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-668299345",
+          "policyholder_name": "Olivia White",
+          "coverage_type": "Liability",
+          "effective_date": "2024-01-20",
+          "expiration_date": "2026-01-19"
+        },
+        "insured_objects": [
+          {
+            "object_id": "LIAB-982311",
+            "object_type": "Building",
+            "make_model": "Commercial Office",
+            "year": 2005,
+            "location_address": "300 Market Street, Albany",
+            "estimated_value": 742500
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 8860,
+          "police_report_number": "PR-20250913-5507"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-144512\", \"report_date\": \"2025-09-15\", \"incident_date\": \"2025-09-13\", \"reported_by\": null, \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-391047522\", \"policyholder_name\": \"Daniel Evans\", \"coverage_type\": \"Auto\", \"effective_date\": \"2024-02-10\", \"expiration_date\": \"2027-02-09\"}, \"insured_objects\": [{\"object_id\": \"VIN84930271645092834\", \"object_type\": \"Vehicle\", \"make_model\": \"Ford F-150\", \"year\": 2021, \"location_address\": null, \"estimated_value\": 28400}], \"incident_description\": {\"incident_type\": \"side_impact_collision\", \"location_type\": \"intersection\", \"estimated_damage_amount\": 10322, \"police_report_number\": \"PR-20250913-3344\"}}",
+      "latency_s": 14.608,
+      "prompt_tokens": 2673,
+      "completion_tokens": 262,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-144512",
+          "report_date": "2025-09-15",
+          "incident_date": "2025-09-13",
+          "reported_by": null,
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-391047522",
+          "policyholder_name": "Daniel Evans",
+          "coverage_type": "Auto",
+          "effective_date": "2024-02-10",
+          "expiration_date": "2027-02-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN84930271645092834",
+            "object_type": "Vehicle",
+            "make_model": "Ford F-150",
+            "year": 2021,
+            "location_address": null,
+            "estimated_value": 28400
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 10322,
+          "police_report_number": "PR-20250913-3344"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 20,
+      "claim_sha256": "c36a47b7460c28a3ab23ab25ca11f02ee6db82a420a7c6513a273bd12e807df4",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-144512",
+          "report_date": "2025-09-15",
+          "incident_date": "2025-09-13",
+          "reported_by": "Daniel Evans",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-391047522",
+          "policyholder_name": "Daniel Evans",
+          "coverage_type": "Auto",
+          "effective_date": "2024-02-10",
+          "expiration_date": "2027-02-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN84930271645092834",
+            "object_type": "Vehicle",
+            "make_model": "Ford F-150",
+            "year": 2021,
+            "location_address": null,
+            "estimated_value": 28400
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 10322,
+          "police_report_number": "PR-20250913-3344"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-772093\", \"report_date\": \"2025-09-16\", \"incident_date\": \"2025-09-15\", \"reported_by\": \"Laura Adams\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-119384756\", \"policyholder_name\": \"Laura Adams\", \"coverage_type\": \"Auto\", \"effective_date\": \"2023-11-05\", \"expiration_date\": \"2025-11-04\"}, \"insured_objects\": [{\"object_id\": \"VIN98123746509283746\", \"object_type\": \"Vehicle\", \"make_model\": \"Subaru Outback 2019\", \"year\": 2019, \"location_address\": null, \"estimated_value\": 17350}, {\"object_id\": \"VIN29384756109283744\", \"object_type\": \"Vehicle\", \"make_model\": \"Toyota Corolla 2017\", \"year\": 2017, \"location_address\": null, \"estimated_value\": 11200}], \"incident_description\": {\"incident_type\": \"rear_end_collision\", \"location_type\": \"highway\", \"estimated_damage_amount\": 6321, \"police_report_number\": \"PR-20250915-4419\"}}",
+      "latency_s": 18.345,
+      "prompt_tokens": 2707,
+      "completion_tokens": 337,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-772093",
+          "report_date": "2025-09-16",
+          "incident_date": "2025-09-15",
+          "reported_by": "Laura Adams",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-119384756",
+          "policyholder_name": "Laura Adams",
+          "coverage_type": "Auto",
+          "effective_date": "2023-11-05",
+          "expiration_date": "2025-11-04"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN98123746509283746",
+            "object_type": "Vehicle",
+            "make_model": "Subaru Outback 2019",
+            "year": 2019,
+            "location_address": null,
+            "estimated_value": 17350
+          },
+          {
+            "object_id": "VIN29384756109283744",
+            "object_type": "Vehicle",
+            "make_model": "Toyota Corolla 2017",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 11200
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "highway",
+          "estimated_damage_amount": 6321,
+          "police_report_number": "PR-20250915-4419"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 21,
+      "claim_sha256": "32d2610645244f327de5e80d2b5121b688d5da073dbb7a45448a4f1a7389f08c",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-772093",
+          "report_date": "2025-09-16",
+          "incident_date": "2025-09-15",
+          "reported_by": "Laura Adams",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-119384756",
+          "policyholder_name": "Laura Adams",
+          "coverage_type": "Auto",
+          "effective_date": "2023-11-05",
+          "expiration_date": "2025-11-04"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN98123746509283746",
+            "object_type": "Vehicle",
+            "make_model": "Subaru Outback",
+            "year": 2019,
+            "location_address": null,
+            "estimated_value": 17350
+          },
+          {
+            "object_id": "VIN29384756109283744",
+            "object_type": "Vehicle",
+            "make_model": "Toyota Corolla",
+            "year": 2017,
+            "location_address": null,
+            "estimated_value": 11200
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "highway",
+          "estimated_damage_amount": 6321,
+          "police_report_number": "PR-20250915-4419"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-390871\", \"report_date\": \"2025-09-17\", \"incident_date\": \"2025-09-14\", \"reported_by\": \"Ethan Walker\", \"channel\": \"In-Person\"}, \"policy_details\": {\"policy_number\": \"POL-702193847\", \"policyholder_name\": \"Ethan Walker\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-08-01\", \"expiration_date\": \"2025-07-31\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": \"Single Family Home\", \"year\": 1992, \"location_address\": \"1920 Pinecrest Ln, Toledo OH\", \"estimated_value\": 268900}], \"incident_description\": {\"incident_type\": \"kitchen_fire\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 44215, \"police_report_number\": \"PR-20250914-2291\"}}",
+      "latency_s": 14.499,
+      "prompt_tokens": 2624,
+      "completion_tokens": 260,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-390871",
+          "report_date": "2025-09-17",
+          "incident_date": "2025-09-14",
+          "reported_by": "Ethan Walker",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-702193847",
+          "policyholder_name": "Ethan Walker",
+          "coverage_type": "Property",
+          "effective_date": "2024-08-01",
+          "expiration_date": "2025-07-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1992,
+            "location_address": "1920 Pinecrest Ln, Toledo OH",
+            "estimated_value": 268900
+          }
+        ],
+        "incident_description": {
+          "incident_type": "kitchen_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 44215,
+          "police_report_number": "PR-20250914-2291"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 22,
+      "claim_sha256": "d910a5a3758740f34ae26c618ab1d491a34f75fab0026e4c4dcb3fe34b2b1496",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-390871",
+          "report_date": "2025-09-17",
+          "incident_date": "2025-09-14",
+          "reported_by": "Ethan Walker",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-702193847",
+          "policyholder_name": "Ethan Walker",
+          "coverage_type": "Property",
+          "effective_date": "2024-08-01",
+          "expiration_date": "2025-07-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1992,
+            "location_address": "1920 Pinecrest Ln, Toledo, OH",
+            "estimated_value": 268900
+          }
+        ],
+        "incident_description": {
+          "incident_type": "kitchen_fire",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 44215,
+          "police_report_number": "PR-20250914-2291"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-551092\", \"report_date\": \"2025-09-18\", \"incident_date\": \"2025-09-16\", \"reported_by\": \"Rachel Green\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-509238176\", \"policyholder_name\": \"Rachel Green\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-05-12\", \"expiration_date\": \"2026-05-11\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": \"Townhouse\", \"year\": 2008, \"location_address\": \"621 Brookside Ct, Madison\", \"estimated_value\": 314000}], \"incident_description\": {\"incident_type\": \"storm_damage\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 8237, \"police_report_number\": null}}",
+      "latency_s": 13.401,
+      "prompt_tokens": 2603,
+      "completion_tokens": 236,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-551092",
+          "report_date": "2025-09-18",
+          "incident_date": "2025-09-16",
+          "reported_by": "Rachel Green",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-509238176",
+          "policyholder_name": "Rachel Green",
+          "coverage_type": "Property",
+          "effective_date": "2024-05-12",
+          "expiration_date": "2026-05-11"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 2008,
+            "location_address": "621 Brookside Ct, Madison",
+            "estimated_value": 314000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "storm_damage",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 8237,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 23,
+      "claim_sha256": "17c9000d8bb4b038ea6bcc6172421f393147a3e2c9b55a438cc0a1346019018d",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-551092",
+          "report_date": "2025-09-18",
+          "incident_date": "2025-09-16",
+          "reported_by": "Rachel Green",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-509238176",
+          "policyholder_name": "Rachel Green",
+          "coverage_type": "Property",
+          "effective_date": "2024-05-12",
+          "expiration_date": "2026-05-11"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Townhouse",
+            "year": 2008,
+            "location_address": "621 Brookside Ct, Madison",
+            "estimated_value": 314000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "roof_leak",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 8237,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-229871\", \"report_date\": \"2025-09-20\", \"incident_date\": \"2025-09-18\", \"reported_by\": \"Olivia Carter\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-667198234\", \"policyholder_name\": \"Olivia Carter\", \"coverage_type\": \"Auto\", \"effective_date\": \"2024-10-10\", \"expiration_date\": \"2025-09-09\"}, \"insured_objects\": [{\"object_id\": \"VIN77889900112233445\", \"object_type\": \"Vehicle\", \"make_model\": \"Mazda CX-5\", \"year\": 2020, \"location_address\": null, \"estimated_value\": 15600}], \"incident_description\": {\"incident_type\": \"side_impact_collision\", \"location_type\": \"intersection\", \"estimated_damage_amount\": 7800, \"police_report_number\": \"PR-20250918-8821\"}}",
+      "latency_s": 15.034,
+      "prompt_tokens": 2630,
+      "completion_tokens": 265,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-229871",
+          "report_date": "2025-09-20",
+          "incident_date": "2025-09-18",
+          "reported_by": "Olivia Carter",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-667198234",
+          "policyholder_name": "Olivia Carter",
+          "coverage_type": "Auto",
+          "effective_date": "2024-10-10",
+          "expiration_date": "2025-09-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN77889900112233445",
+            "object_type": "Vehicle",
+            "make_model": "Mazda CX-5",
+            "year": 2020,
+            "location_address": null,
+            "estimated_value": 15600
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 7800,
+          "police_report_number": "PR-20250918-8821"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 24,
+      "claim_sha256": "39b53cdeeab5b01c3d2beccd8eb53c68853fa97613e721a45a80ad56842fb2af",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-229871",
+          "report_date": "2025-09-20",
+          "incident_date": "2025-09-18",
+          "reported_by": "Olivia Carter",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-667198234",
+          "policyholder_name": "Olivia Carter",
+          "coverage_type": "Auto",
+          "effective_date": "2024-10-10",
+          "expiration_date": "2025-10-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN77889900112233445",
+            "object_type": "Vehicle",
+            "make_model": "Mazda CX-5",
+            "year": 2020,
+            "location_address": null,
+            "estimated_value": 15600
+          }
+        ],
+        "incident_description": {
+          "incident_type": "side_impact_collision",
+          "location_type": "intersection",
+          "estimated_damage_amount": 7800,
+          "police_report_number": "PR-20250918-8821"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": null, \"report_date\": \"2025-09-21\", \"incident_date\": \"2025-09-20\", \"reported_by\": \"Mark Evans\", \"channel\": \"Phone\"}, \"policy_details\": null, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": \"Bakery\", \"year\": null, \"location_address\": \"1220 Main Street\", \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": null, \"police_report_number\": null}}",
+      "latency_s": 9.057,
+      "prompt_tokens": 2630,
+      "completion_tokens": 152,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": null,
+          "report_date": "2025-09-21",
+          "incident_date": "2025-09-20",
+          "reported_by": "Mark Evans",
+          "channel": "Phone"
+        },
+        "policy_details": null,
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Bakery",
+            "year": null,
+            "location_address": "1220 Main Street",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": null,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 25,
+      "claim_sha256": "f04aa0678e5299ff0762ad08ecf4a1f47a1d8a478ef85e0cbd9458fd9154a536",
+      "ground_truth": {
+        "header": {
+          "claim_id": null,
+          "report_date": "2025-09-21",
+          "incident_date": "2025-09-20",
+          "reported_by": "Mark Evans",
+          "channel": "Phone"
+        },
+        "policy_details": null,
+        "insured_objects": null,
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": null,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-320198\", \"report_date\": \"2025-09-21\", \"incident_date\": \"2025-09-20\", \"reported_by\": \"Susan Lee\", \"channel\": \"Email\"}, \"policy_details\": {\"policy_number\": \"POL-481992330\", \"policyholder_name\": \"Susan Lee\", \"coverage_type\": \"Auto\", \"effective_date\": \"2024-09-22\", \"expiration_date\": \"2025-09-21\"}, \"insured_objects\": [{\"object_id\": \"VIN 88776655443322110\", \"object_type\": \"Vehicle\", \"make_model\": \"Subaru Outback\", \"year\": 2015, \"location_address\": null, \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"parking_lot_collision\", \"location_type\": \"parking_lot\", \"estimated_damage_amount\": 2100, \"police_report_number\": null}}",
+      "latency_s": 13.35,
+      "prompt_tokens": 2570,
+      "completion_tokens": 244,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-320198",
+          "report_date": "2025-09-21",
+          "incident_date": "2025-09-20",
+          "reported_by": "Susan Lee",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-481992330",
+          "policyholder_name": "Susan Lee",
+          "coverage_type": "Auto",
+          "effective_date": "2024-09-22",
+          "expiration_date": "2025-09-21"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN 88776655443322110",
+            "object_type": "Vehicle",
+            "make_model": "Subaru Outback",
+            "year": 2015,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "parking_lot_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 2100,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 26,
+      "claim_sha256": "64e40657784a5595b00818e3ff13038ae263e277e622ff12888e08396b12db04",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-320198",
+          "report_date": "2025-09-21",
+          "incident_date": "2025-09-20",
+          "reported_by": "Susan Lee",
+          "channel": "Email"
+        },
+        "policy_details": {
+          "policy_number": "POL-481992330",
+          "policyholder_name": "Susan Lee",
+          "coverage_type": "Auto",
+          "effective_date": "2024-09-22",
+          "expiration_date": "2025-09-21"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN88776655443322110",
+            "object_type": "Vehicle",
+            "make_model": "Subaru Outback",
+            "year": 2015,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "parking_lot_collision",
+          "location_type": "parking_lot",
+          "estimated_damage_amount": 2100,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-440882\", \"report_date\": \"2025-09-22\", \"incident_date\": \"2025-09-21\", \"reported_by\": \"George Clark\", \"channel\": \"Phone\"}, \"policy_details\": {\"policy_number\": \"POL-998734221\", \"policyholder_name\": \"George Clark\", \"coverage_type\": \"Auto\", \"effective_date\": \"2025-11-15\", \"expiration_date\": \"2026-11-14\"}, \"insured_objects\": [{\"object_id\": \"VIN-6554\", \"object_type\": \"Vehicle\", \"make_model\": \"Ford or Mazda\", \"year\": 1999, \"location_address\": \"Maple Street near my house\", \"estimated_value\": null}], \"incident_description\": {\"incident_type\": \"rear_end_collision\", \"location_type\": \"residential_street\", \"estimated_damage_amount\": null, \"police_report_number\": \"PR-20250921-2234\"}}",
+      "latency_s": 13.927,
+      "prompt_tokens": 2614,
+      "completion_tokens": 246,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-440882",
+          "report_date": "2025-09-22",
+          "incident_date": "2025-09-21",
+          "reported_by": "George Clark",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-998734221",
+          "policyholder_name": "George Clark",
+          "coverage_type": "Auto",
+          "effective_date": "2025-11-15",
+          "expiration_date": "2026-11-14"
+        },
+        "insured_objects": [
+          {
+            "object_id": "VIN-6554",
+            "object_type": "Vehicle",
+            "make_model": "Ford or Mazda",
+            "year": 1999,
+            "location_address": "Maple Street near my house",
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "residential_street",
+          "estimated_damage_amount": null,
+          "police_report_number": "PR-20250921-2234"
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 27,
+      "claim_sha256": "b739809d92fb249af1096696eea44511e885a206d283cbdf2b7a219c34681486",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-440882",
+          "report_date": "2025-09-22",
+          "incident_date": "2025-09-21",
+          "reported_by": "George Clark",
+          "channel": "Phone"
+        },
+        "policy_details": {
+          "policy_number": "POL-998734221",
+          "policyholder_name": "George Clark",
+          "coverage_type": "Auto",
+          "effective_date": "2024-11-15",
+          "expiration_date": "2025-11-14"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Vehicle",
+            "make_model": null,
+            "year": 1999,
+            "location_address": null,
+            "estimated_value": null
+          }
+        ],
+        "incident_description": {
+          "incident_type": "rear_end_collision",
+          "location_type": "residential_street",
+          "estimated_damage_amount": null,
+          "police_report_number": "PR-20250921-2234"
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-773011\", \"report_date\": \"2025-09-19\", \"incident_date\": \"2025-09-17\", \"reported_by\": \"Patrica Adams\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-55432I090\", \"policyholder_name\": \"Patrica Adams\", \"coverage_type\": \"Property\", \"effective_date\": \"2024-02-01\", \"expiration_date\": \"2025-01-31\"}, \"insured_objects\": [{\"object_id\": \"PROP-223190\", \"object_type\": \"Building\", \"make_model\": \"single family home\", \"year\": 1975, \"location_address\": \"4501 Ashwood Dr Salem\", \"estimated_value\": 289000}], \"incident_description\": {\"incident_type\": \"burst_pipe_flood\", \"location_type\": \"residence_interior\", \"estimated_damage_amount\": 13200, \"police_report_number\": null}}",
+      "latency_s": 14.358,
+      "prompt_tokens": 2556,
+      "completion_tokens": 250,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-773011",
+          "report_date": "2025-09-19",
+          "incident_date": "2025-09-17",
+          "reported_by": "Patrica Adams",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-55432I090",
+          "policyholder_name": "Patrica Adams",
+          "coverage_type": "Property",
+          "effective_date": "2024-02-01",
+          "expiration_date": "2025-01-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-223190",
+            "object_type": "Building",
+            "make_model": "single family home",
+            "year": 1975,
+            "location_address": "4501 Ashwood Dr Salem",
+            "estimated_value": 289000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 13200,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 28,
+      "claim_sha256": "0a7482aa6d3673f2d322b18af79fa248d83ed2d114a7d5d356c71043d2105f42",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-773011",
+          "report_date": "2025-09-19",
+          "incident_date": "2025-09-17",
+          "reported_by": "Patricia Adams",
+          "channel": "In-Person"
+        },
+        "policy_details": {
+          "policy_number": "POL-554321090",
+          "policyholder_name": "Patricia Adams",
+          "coverage_type": "Property",
+          "effective_date": "2024-02-01",
+          "expiration_date": "2025-01-31"
+        },
+        "insured_objects": [
+          {
+            "object_id": "PROP-223190",
+            "object_type": "Building",
+            "make_model": "Single Family Home",
+            "year": 1975,
+            "location_address": "4501 Ashwood Dr, Salem",
+            "estimated_value": 289000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "burst_pipe_flood",
+          "location_type": "residence_interior",
+          "estimated_damage_amount": 13240,
+          "police_report_number": null
+        }
+      }
+    },
+    {
+      "raw_output": "{\"header\": {\"claim_id\": \"CLM-664028\", \"report_date\": \"2025-09-23\", \"incident_date\": \"2025-09-22\", \"reported_by\": \"Emily Johnson\", \"channel\": \"Portal\"}, \"policy_details\": {\"policy_number\": \"POL-776542109\", \"policyholder_name\": \"Emily Johnson\", \"coverage_type\": \"Liability\", \"effective_date\": \"2023-10-06\", \"expiration_date\": \"2026-09-06\"}, \"insured_objects\": [{\"object_id\": null, \"object_type\": \"Building\", \"make_model\": null, \"year\": 2011, \"location_address\": \"9900 Commerce Blvd\", \"estimated_value\": 502000}], \"incident_description\": {\"incident_type\": \"slip_and_fall\", \"location_type\": \"commercial_property\", \"estimated_damage_amount\": 14500, \"police_report_number\": null}}",
+      "latency_s": 13.448,
+      "prompt_tokens": 2552,
+      "completion_tokens": 235,
+      "truncated": false,
+      "finish_reason": "stop",
+      "prediction": {
+        "header": {
+          "claim_id": "CLM-664028",
+          "report_date": "2025-09-23",
+          "incident_date": "2025-09-22",
+          "reported_by": "Emily Johnson",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-776542109",
+          "policyholder_name": "Emily Johnson",
+          "coverage_type": "Liability",
+          "effective_date": "2023-10-06",
+          "expiration_date": "2026-09-06"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": null,
+            "year": 2011,
+            "location_address": "9900 Commerce Blvd",
+            "estimated_value": 502000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 14500,
+          "police_report_number": null
+        }
+      },
+      "raw_valid_json": true,
+      "schema_valid": true,
+      "parse_error": null,
+      "schema_errors": [],
+      "example_index": 29,
+      "claim_sha256": "21cf4f99cce9fbc0b43bd339078aee8515366af3ccf175e2e9f09b86fc487fb2",
+      "ground_truth": {
+        "header": {
+          "claim_id": "CLM-664028",
+          "report_date": "2025-09-23",
+          "incident_date": "2025-09-22",
+          "reported_by": "Emily Johnson",
+          "channel": "Portal"
+        },
+        "policy_details": {
+          "policy_number": "POL-776542109",
+          "policyholder_name": "Emily Johnson",
+          "coverage_type": "Liability",
+          "effective_date": "2023-06-10",
+          "expiration_date": "2026-06-09"
+        },
+        "insured_objects": [
+          {
+            "object_id": null,
+            "object_type": "Building",
+            "make_model": "Retail Shop",
+            "year": 2011,
+            "location_address": "9900 Commerce Blvd",
+            "estimated_value": 502000
+          }
+        ],
+        "incident_description": {
+          "incident_type": "slip_and_fall",
+          "location_type": "commercial_property",
+          "estimated_damage_amount": 14500,
+          "police_report_number": null
+        }
+      }
+    }
+  ]
+}

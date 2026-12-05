@@ -1,0 +1,318 @@
+{
+  "method": "lowercase alphanumeric normalization and 5-word Jaccard",
+  "threshold": 0.8,
+  "candidate_count": 50,
+  "comparison_counts": {
+    "cleanlab_30": 30,
+    "train_v1": 1000,
+    "validation_v1": 200,
+    "train_v2": 1000,
+    "validation_v2": 200
+  },
+  "cross_split_flags": [],
+  "within_candidate_flags": [],
+  "closest_cross_split_match_per_candidate": [
+    {
+      "candidate_id": "471",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0046
+    },
+    {
+      "candidate_id": "423",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0023
+    },
+    {
+      "candidate_id": "1048",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0014
+    },
+    {
+      "candidate_id": "436",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "2178",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1129",
+      "closest_split": "cleanlab_30",
+      "closest_row": 13,
+      "jaccard_5gram": 0.0015
+    },
+    {
+      "candidate_id": "822",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "273",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "2218",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "901",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0014
+    },
+    {
+      "candidate_id": "1540",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "134",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0043
+    },
+    {
+      "candidate_id": "362",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0043
+    },
+    {
+      "candidate_id": "2275",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0022
+    },
+    {
+      "candidate_id": "2053",
+      "closest_split": "cleanlab_30",
+      "closest_row": 25,
+      "jaccard_5gram": 0.0017
+    },
+    {
+      "candidate_id": "178",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0016
+    },
+    {
+      "candidate_id": "2132",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0021
+    },
+    {
+      "candidate_id": "379",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "928",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1613",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0013
+    },
+    {
+      "candidate_id": "88",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "2011",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0023
+    },
+    {
+      "candidate_id": "524",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1980",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "187",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "782",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.002
+    },
+    {
+      "candidate_id": "399",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0048
+    },
+    {
+      "candidate_id": "1792",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1673",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "612",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0016
+    },
+    {
+      "candidate_id": "1788",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1466",
+      "closest_split": "train_v1",
+      "closest_row": 304,
+      "jaccard_5gram": 0.0018
+    },
+    {
+      "candidate_id": "1123",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0022
+    },
+    {
+      "candidate_id": "557",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0022
+    },
+    {
+      "candidate_id": "1471",
+      "closest_split": "cleanlab_30",
+      "closest_row": 0,
+      "jaccard_5gram": 0.0037
+    },
+    {
+      "candidate_id": "2154",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "543",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0046
+    },
+    {
+      "candidate_id": "583",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0023
+    },
+    {
+      "candidate_id": "1559",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.004
+    },
+    {
+      "candidate_id": "1541",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1390",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0013
+    },
+    {
+      "candidate_id": "910",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0046
+    },
+    {
+      "candidate_id": "1352",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0046
+    },
+    {
+      "candidate_id": "978",
+      "closest_split": "train_v1",
+      "closest_row": 582,
+      "jaccard_5gram": 0.0016
+    },
+    {
+      "candidate_id": "2264",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0015
+    },
+    {
+      "candidate_id": "1321",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0021
+    },
+    {
+      "candidate_id": "2240",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "666",
+      "closest_split": "train_v2",
+      "closest_row": 263,
+      "jaccard_5gram": 0.0042
+    },
+    {
+      "candidate_id": "784",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    },
+    {
+      "candidate_id": "1956",
+      "closest_split": "validation_v2",
+      "closest_row": 199,
+      "jaccard_5gram": 0.0
+    }
+  ],
+  "note": "Flags need manual review; absence of flags does not establish semantic or pretraining independence.",
+  "candidate_file_sha256": "fa36ee51c372cc501ba2313731de614315cda17647a1a2171f77d7770cbaec48"
+}

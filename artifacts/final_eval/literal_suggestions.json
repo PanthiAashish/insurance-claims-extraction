@@ -1,0 +1,680 @@
+{
+  "status": "unreviewed_literal_suggestions",
+  "method": "strict regular expressions over claim_text only",
+  "field_counts": {
+    "policy_details.policy_number": 37,
+    "header.reported_by": 47
+  },
+  "rows": [
+    {
+      "source_row_id": 471,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000095",
+          "support": "PZ-PBI-000000095",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-16 SYN-Family-94",
+          "support": "this is SYN-Given-16 SYN-Family-94",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 423,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-19 SYN-Family-71",
+          "support": "My name is SYN-Given-19 SYN-Family-71",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1048,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-500000076",
+          "support": "PZ-PBI-500000076",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-23 SYN-Family-75",
+          "support": "My name is SYN-Given-23 SYN-Family-75",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 436,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000035",
+          "support": "PZ-PBI-000000035",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-8 SYN-Family-34",
+          "support": "My name is SYN-Given-8 SYN-Family-34",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2178,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-7 SYN-Family-7",
+          "support": "My name is SYN-Given-7 SYN-Family-7",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1129,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-500000066",
+          "support": "PZ-PBI-500000066",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-13 SYN-Family-65",
+          "support": "My name is SYN-Given-13 SYN-Family-65",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 822,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-500000028",
+          "support": "PZ-PBI-500000028",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        }
+      }
+    },
+    {
+      "source_row_id": 273,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-5 SYN-Family-5",
+          "support": "My name is SYN-Given-5 SYN-Family-5",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2218,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000038",
+          "support": "PZ-PBI-000000038",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-11 SYN-Family-37",
+          "support": "My name is SYN-Given-11 SYN-Family-37",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 901,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000088",
+          "support": "PZ-PBI-000000088",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-9 SYN-Family-87",
+          "support": "My name is SYN-Given-9 SYN-Family-87",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1540,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000035",
+          "support": "PZ-PBI-000000035",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-8 SYN-Family-34",
+          "support": "My name is SYN-Given-8 SYN-Family-34",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 134,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000006",
+          "support": "PZ-PBI-000000006",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-5 SYN-Family-5",
+          "support": "I, SYN-Given-5 SYN-Family-5",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 362,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-15 SYN-Family-41",
+          "support": "this is SYN-Given-15 SYN-Family-41",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2275,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000074",
+          "support": "PZ-PBI-000000074",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-21 SYN-Family-73",
+          "support": "My name is SYN-Given-21 SYN-Family-73",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2053,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000048",
+          "support": "PZ-PBI-000000048",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-21 SYN-Family-47",
+          "support": "My name is SYN-Given-21 SYN-Family-47",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 178,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000064",
+          "support": "PZ-PBI-000000064",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-11 SYN-Family-63",
+          "support": "My name is SYN-Given-11 SYN-Family-63",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2132,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000028",
+          "support": "PZ-PBI-000000028",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-1 SYN-Family-27",
+          "support": "My name is SYN-Given-1 SYN-Family-27",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 379,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000070",
+          "support": "PZ-PBI-000000070",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-17 SYN-Family-69",
+          "support": "My name is SYN-Given-17 SYN-Family-69",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 928,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-13 SYN-Family-65",
+          "support": "My name is SYN-Given-13 SYN-Family-65",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1613,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000095",
+          "support": "PZ-PBI-000000095",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-16 SYN-Family-94",
+          "support": "My name is SYN-Given-16 SYN-Family-94",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 88,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-12 SYN-Family-12",
+          "support": "My name is SYN-Given-12 SYN-Family-12",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2011,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-15 SYN-Family-15",
+          "support": "My name is SYN-Given-15 SYN-Family-15",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 524,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000027",
+          "support": "PZ-PBI-000000027",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-26 SYN-Family-26",
+          "support": "My name is SYN-Given-26 SYN-Family-26",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1980,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000086",
+          "support": "PZ-PBI-000000086",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-7 SYN-Family-85",
+          "support": "I, SYN-Given-7 SYN-Family-85",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 187,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000042",
+          "support": "PZ-PBI-000000042",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        }
+      }
+    },
+    {
+      "source_row_id": 782,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-4 SYN-Family-82",
+          "support": "My name is SYN-Given-4 SYN-Family-82",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 399,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000090",
+          "support": "PZ-PBI-000000090",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-11 SYN-Family-89",
+          "support": "this is SYN-Given-11 SYN-Family-89",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1792,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000099",
+          "support": "PZ-PBI-000000099",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-20 SYN-Family-98",
+          "support": "My name is SYN-Given-20 SYN-Family-98",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1673,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000098",
+          "support": "PZ-PBI-000000098",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-19 SYN-Family-97",
+          "support": "My name is SYN-Given-19 SYN-Family-97",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 612,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000035",
+          "support": "PZ-PBI-000000035",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-8 SYN-Family-34",
+          "support": "My name is SYN-Given-8 SYN-Family-34",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1788,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000069",
+          "support": "PZ-PBI-000000069",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-16 SYN-Family-68",
+          "support": "My name is SYN-Given-16 SYN-Family-68",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1466,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000026",
+          "support": "PZ-PBI-000000026",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-25 SYN-Family-25",
+          "support": "My name is SYN-Given-25 SYN-Family-25",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1123,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-12 SYN-Family-90",
+          "support": "My name is SYN-Given-12 SYN-Family-90",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 557,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000019",
+          "support": "PZ-PBI-000000019",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-18 SYN-Family-18",
+          "support": "My name is SYN-Given-18 SYN-Family-18",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1471,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-500000095",
+          "support": "PZ-PBI-500000095",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-16 SYN-Family-94",
+          "support": "My name is SYN-Given-16 SYN-Family-94",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2154,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000065",
+          "support": "PZ-PBI-000000065",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-12 SYN-Family-64",
+          "support": "My name is SYN-Given-12 SYN-Family-64",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 543,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000047",
+          "support": "PZ-PBI-000000047",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        }
+      }
+    },
+    {
+      "source_row_id": 583,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000077",
+          "support": "PZ-PBI-000000077",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-24 SYN-Family-76",
+          "support": "My name is SYN-Given-24 SYN-Family-76",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1559,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-2 SYN-Family-54",
+          "support": "My name is SYN-Given-2 SYN-Family-54",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1541,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000044",
+          "support": "PZ-PBI-000000044",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-17 SYN-Family-43",
+          "support": "My name is SYN-Given-17 SYN-Family-43",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1390,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000073",
+          "support": "PZ-PBI-000000073",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-20 SYN-Family-72",
+          "support": "My name is SYN-Given-20 SYN-Family-72",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 910,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-18 SYN-Family-44",
+          "support": "My name is SYN-Given-18 SYN-Family-44",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1352,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000013",
+          "support": "PZ-PBI-000000013",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-12 SYN-Family-12",
+          "support": "this is SYN-Given-12 SYN-Family-12",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 978,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000037",
+          "support": "PZ-PBI-000000037",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-10 SYN-Family-36",
+          "support": "My name is SYN-Given-10 SYN-Family-36",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2264,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000030",
+          "support": "PZ-PBI-000000030",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-3 SYN-Family-29",
+          "support": "My name is SYN-Given-3 SYN-Family-29",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1321,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-4 SYN-Family-82",
+          "support": "My name is SYN-Given-4 SYN-Family-82",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 2240,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-500000100",
+          "support": "PZ-PBI-500000100",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-21 SYN-Family-99",
+          "support": "My name is SYN-Given-21 SYN-Family-99",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 666,
+      "suggestions": {
+        "header.reported_by": {
+          "value": "SYN-Given-11 SYN-Family-89",
+          "support": "My name is SYN-Given-11 SYN-Family-89",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 784,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000019",
+          "support": "PZ-PBI-000000019",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-18 SYN-Family-18",
+          "support": "My name is SYN-Given-18 SYN-Family-18",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    },
+    {
+      "source_row_id": 1956,
+      "suggestions": {
+        "policy_details.policy_number": {
+          "value": "PZ-PBI-000000012",
+          "support": "PZ-PBI-000000012",
+          "note": "Literal policy identifier; check whether this is the policy for the reported loss."
+        },
+        "header.reported_by": {
+          "value": "SYN-Given-11 SYN-Family-11",
+          "support": "My name is SYN-Given-11 SYN-Family-11",
+          "note": "Literal self-identification; check whether this person actually submitted the notice."
+        }
+      }
+    }
+  ]
+}

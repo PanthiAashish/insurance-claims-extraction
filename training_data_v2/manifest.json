@@ -1,0 +1,72 @@
+{
+  "generator": "independent fact-first synthetic corpus v2",
+  "seed": 43,
+  "generator_sha256": "0b934b7df1a4b53d3998bab176bc26e9124743cfa8fe90a591becb9b8b2ec154",
+  "supporting_generator_sha256": "82778fa0c8ea5d855c226620851ec54e687aede77ddd6fa982c3d9f8f26127f3",
+  "prompt_sha256": "eb03c8bb45587900b0ea435ec37b36e822b2af79b8931e7ab1b652bb0f7cb65c",
+  "schema_sha256": "f54ce2a30d326558d6989fa4923c81f14032c29ebb0d67a4d0dbafd1e58b7498",
+  "benchmark_used_for_generation": false,
+  "coverage_informed_by_prior_benchmark_error_review": true,
+  "benchmark_audit": {
+    "performed": true,
+    "benchmark_sha256": "874bf4f60fe58fa89359e7ac6dcb06c65231c1a3e14173ca919fb09eca01e384",
+    "normalized_narrative_overlap": 0,
+    "exact_answer_overlap": 0,
+    "note": "Post-generation exact-overlap checks only; not semantic contamination detection."
+  },
+  "train_count": 1000,
+  "validation_count": 200,
+  "train_sha256": "94d83d3d7ef963242db656000deb2b1879da01372b023711b1708c052e917975",
+  "validation_sha256": "761c056ee58ebc10b720acaed4fab743e614e5996aa90405eee9d57db61c705e",
+  "provenance_sha256": "377161eb1849105c0e2ed5a9554ef813b8d1df2ae73c033002a9feb5828eca74",
+  "style_counts": {
+    "train": {
+      "personal_email": 250,
+      "online_form": 250,
+      "call_dialogue": 250,
+      "counter_visit": 250
+    },
+    "validation": {
+      "interview_record": 50,
+      "portal_history": 50,
+      "call_case_note": 50,
+      "forwarded_email": 50
+    }
+  },
+  "date_mode_counts": {
+    "train": {
+      "written": 205,
+      "day_first": 195,
+      "iso": 210,
+      "relative": 195,
+      "unanchored": 195
+    },
+    "validation": {
+      "iso": 30,
+      "relative": 45,
+      "day_first": 45,
+      "unanchored": 45,
+      "written": 35
+    }
+  },
+  "policy_mode_counts": {
+    "train": {
+      "expired": 247,
+      "explicit": 244,
+      "duration": 258,
+      "absent": 251
+    },
+    "validation": {
+      "explicit": 41,
+      "absent": 52,
+      "duration": 58,
+      "expired": 49
+    }
+  },
+  "limitations": [
+    "Synthetic templates, not real insurer data.",
+    "Document layouts are held out, but fact sentences and vocabulary are shared.",
+    "Coverage is informed by prior benchmark inspection; this is not a fresh unbiased evaluation set.",
+    "Requires manual review; better generalization is unproven."
+  ]
+}

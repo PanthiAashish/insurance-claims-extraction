@@ -1,0 +1,71 @@
+{
+  "rows_checked": 1200,
+  "schema_invalid": 0,
+  "exact_regeneration_matches": true,
+  "source_and_data_hashes_verified": true,
+  "date_arithmetic_and_non_null_fact_support": "passed on all saved rows",
+  "benchmark_overlap_check": "zero exact normalized narrative or full-answer overlap",
+  "layout_overlap": [],
+  "splits": {
+    "train": {
+      "rows": 1000,
+      "styles": {
+        "personal_email": 250,
+        "online_form": 250,
+        "call_dialogue": 250,
+        "counter_visit": 250
+      },
+      "date_modes": {
+        "written": 205,
+        "day_first": 195,
+        "iso": 210,
+        "relative": 195,
+        "unanchored": 195
+      },
+      "policy_modes": {
+        "expired": 247,
+        "explicit": 244,
+        "duration": 258,
+        "absent": 251
+      },
+      "relative_days": {
+        "2": 40,
+        "0": 46,
+        "1": 58,
+        "7": 51
+      },
+      "no_insured_objects": 48,
+      "multiple_insured_objects": 138
+    },
+    "validation": {
+      "rows": 200,
+      "styles": {
+        "interview_record": 50,
+        "portal_history": 50,
+        "call_case_note": 50,
+        "forwarded_email": 50
+      },
+      "date_modes": {
+        "iso": 30,
+        "relative": 45,
+        "day_first": 45,
+        "unanchored": 45,
+        "written": 35
+      },
+      "policy_modes": {
+        "explicit": 41,
+        "absent": 52,
+        "duration": 58,
+        "expired": 49
+      },
+      "relative_days": {
+        "2": 13,
+        "7": 12,
+        "0": 9,
+        "1": 11
+      },
+      "no_insured_objects": 9,
+      "multiple_insured_objects": 28
+    }
+  }
+}

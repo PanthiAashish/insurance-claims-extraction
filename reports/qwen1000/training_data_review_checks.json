@@ -1,0 +1,73 @@
+{
+  "review_date": "2026-10-22",
+  "method": "All rows checked for schema, saved hashes, deterministic regeneration, and text support for non-null labeled values. Five training and two validation rows manually reviewed. Text support checks do not establish overall semantic correctness.",
+  "splits": {
+    "train": {
+      "rows": 1000,
+      "content_hash_matches_manifest": true,
+      "exact_regeneration_matches": true,
+      "non_null_values_checked": 16209,
+      "text_support_failures": [],
+      "counts": {
+        "schema_invalid": 0,
+        "report_date_present": 850,
+        "incident_date_present": 846,
+        "reported_by_present": 840,
+        "channel_present": 836,
+        "policy_present": 849,
+        "policyholder_present": 722,
+        "reporter_and_policyholder_present": 604,
+        "reporter_equals_policyholder": 11,
+        "damage_present": 790,
+        "empty_objects": 0,
+        "text_contains_yesterday": 0,
+        "text_contains_last summer": 0,
+        "text_contains_DD/MM/YY": 0,
+        "text_contains_Email received": 0,
+        "text_contains_System log": 0,
+        "text_contains_Submission timestamp": 0,
+        "text_contains_Contractor quoted": 0
+      },
+      "building_descriptions": {
+        "Apartment building": 151,
+        "None": 111,
+        "Detached house": 139,
+        "Townhouse": 148
+      }
+    },
+    "validation": {
+      "rows": 200,
+      "content_hash_matches_manifest": true,
+      "exact_regeneration_matches": true,
+      "non_null_values_checked": 3315,
+      "text_support_failures": [],
+      "counts": {
+        "schema_invalid": 0,
+        "report_date_present": 177,
+        "incident_date_present": 179,
+        "reported_by_present": 174,
+        "channel_present": 163,
+        "policy_present": 182,
+        "policyholder_present": 149,
+        "reporter_and_policyholder_present": 129,
+        "reporter_equals_policyholder": 2,
+        "damage_present": 159,
+        "empty_objects": 0,
+        "text_contains_yesterday": 0,
+        "text_contains_last summer": 0,
+        "text_contains_DD/MM/YY": 0,
+        "text_contains_Email received": 0,
+        "text_contains_System log": 0,
+        "text_contains_Submission timestamp": 0,
+        "text_contains_Contractor quoted": 0
+      },
+      "building_descriptions": {
+        "Detached house": 33,
+        "Townhouse": 35,
+        "None": 17,
+        "Apartment building": 23
+      }
+    }
+  },
+  "generator_hash_matches_manifest": true
+}
