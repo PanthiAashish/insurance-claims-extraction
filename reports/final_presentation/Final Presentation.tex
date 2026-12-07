@@ -38,15 +38,16 @@
     \item Compare \textbf{base Qwen2.5-7B-Instruct}, \textbf{QLoRA-adapted Qwen}, and \textbf{GPT-4o} on the same claims.
     \item Measure field accuracy, schema compliance, response time, and modeled inference cost.
   \end{itemize}
-  \smallsource{Original proposal: docs/project\_original.md. The Cleanlab benchmark has 30 synthetic claims.}
+  \smallsource{Original proposal: docs/project\_original.md. Final test: 50 separately sourced synthetic claims.}
 \end{frame}
 
 \begin{frame}{What I built}
   \begin{enumerate}\setlength\itemsep{0.35cm}
     \item A shared Pydantic claim schema and extraction prompt.
     \item Two deterministic 1,000-claim training corpora with 200 validation claims each.
-    \item QLoRA training, GPU recovery, and saved raw responses for all three model conditions.
+    \item Two completed QLoRA experiments and saved raw responses for all three model conditions.
     \item A scorer for field F1, JSON/schema validity, exact answers, and timing.
+    \item A frozen 50-claim test set with source-assisted labels and an overlap audit.
   \end{enumerate}
   \vspace{0.15cm}
   {\color{graytext}Pipeline: narrative $\rightarrow$ model JSON $\rightarrow$ validation $\rightarrow$ field score}
@@ -76,48 +77,48 @@ The evaluator parses each raw response again. A wrong non-null value adds one fa
 \smallsource{Code: scripts/train\_qwen.py, extraction\_utils.py, score\_utils.py.}
 \end{frame}
 
-\begin{frame}{The completed 30-claim comparison}
+\begin{frame}{Final results on 50 synthetic claims}
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
 Model & Field F1 & Schema valid & Mean seconds\\
 \midrule
-GPT-4o & 91.91\% & 100\% & 3.95\\
-Base Qwen & 84.39\% & 90\% & 7.74\\
-Revised QLoRA Qwen & 86.31\% & 96.67\% & 13.20\\
+GPT-4o & 86.10\% & 100\% & 2.84\\
+Base Qwen & 55.40\% & 96\% & 7.88\\
+Revised QLoRA Qwen & 68.32\% & 98\% & 13.51\\
 \bottomrule
 \end{tabular}
 \end{center}
 \vspace{0.35cm}
-{\large Adapted Qwen gained \textbf{1.92 F1 points} over same-run base Qwen, but took \textbf{1.71$\times$} as long.}
-\smallsource{Source: reports/qwen\_v2/results.json. GPT-4o outputs were saved from an earlier API run on the same claims.}
+{\large Adapted Qwen gained \textbf{12.92 F1 points} over base Qwen, but remained \textbf{17.78 points below GPT-4o}.}
+\smallsource{Source: reports/final\_eval/results.json. Both Qwen conditions used RTX A6000; GPT-4o time includes network.}
 \end{frame}
 
-\begin{frame}{The gain is uncertain}
+\begin{frame}{What the new comparison supports}
   \begin{itemize}\setlength\itemsep{0.42cm}
-    \item Paired claim bootstrap: \textbf{+1.92 points} observed; \textbf{95\% interval: -0.26 to +4.20 points}.
-    \item The interval crosses zero. The 30 claims do not establish a reliable improvement.
-    \item The revised training data was informed by errors on these same claims, so this is a development comparison.
+    \item Paired claim bootstrap: \textbf{+12.92 points}; \textbf{95\% interval: +9.61 to +16.11 points}.
+    \item On the earlier 30-claim development set, the gain was only +1.92 points, with an interval crossing zero.
+    \item The 50 new claims were frozen before inference, but labels were source-assisted and assistant-reviewed, without a human reviewer.
   \end{itemize}
-  \smallsource{Source: reports/qwen\_v2/paired\_analysis.md; 10,000 paired claim resamples.}
+  \smallsource{Source: reports/final\_eval/paired\_analysis.json; 10,000 paired claim resamples.}
 \end{frame}
 
-\begin{frame}{A claim-level error and its score}
+\begin{frame}{What changed in model errors}
   \begin{itemize}\setlength\itemsep{0.40cm}
-    \item Claim 2 calls the insured building a \textbf{townhouse}.
-    \item The reference and base Qwen include \texttt{insured\_objects.0.make\_model = townhouse}.
-    \item The revised adapter leaves that field null: one missed value, one false negative.
-    \item Across 30 claims, object make/model mismatches increased from \textbf{11 to 18}; object-ID mismatches fell from \textbf{16 to 8}.
+    \item In a storm notice with no monetary estimate, base Qwen invented \textbf{\$15,000} in damage and a \textbf{\$500,000} property value.
+    \item Adapted Qwen removed the property value but still invented a \textbf{\$50,000} damage amount.
+    \item Across 50 claims, extra non-null fields fell from \textbf{326 to 241}; wrong values fell from \textbf{57 to 21}.
+    \item Some water-leak categories and object details expose limitations in the frozen labels and schema.
   \end{itemize}
-  \smallsource{Source: artifacts/dataset.json, claim index 1; reports/qwen\_v2/error\_review.md.}
+  \smallsource{Source: frozen claim index 27; reports/final\_eval/error\_review.md. Counts are scorer mismatches.}
 \end{frame}
 
 \begin{frame}{Conclusion and future work}
   \begin{itemize}\setlength\itemsep{0.36cm}
-    \item The pipeline and two QLoRA experiments are complete. GPT-4o had the highest observed F1.
-    \item Revised fine-tuning narrowed the observed gap on 30 development claims, but the gain is uncertain and inference is slower.
-    \item Next: finish labels for 50 independently sourced synthetic claims, freeze them, then rerun all three conditions.
-    \item Review object-detail errors and actual billing before making deployment claims.
+    \item The pipeline, two QLoRA experiments, and the 50-claim three-model test are complete.
+    \item Adaptation improved Qwen accuracy on the new synthetic source, but inference was \textbf{1.71$\times$ slower}; GPT-4o remained more accurate.
+    \item Next: independent human label review, then evaluation on de-identified real claims.
+    \item Test object-detail training changes on separate development data; keep costs and actual billing distinct.
   \end{itemize}
   \vspace{0.1cm}
   {\small github.com/PanthiAashish/insurance-claims-extraction}

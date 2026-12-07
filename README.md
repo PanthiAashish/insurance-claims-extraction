@@ -6,7 +6,19 @@ The [midterm report](midterm%20report.md) documents Weeks 1–7, evidence, progr
 
 ## Current status and results
 
-The latest experiment evaluated base and revised-data QLoRA Qwen on the same frozen 30-claim [Cleanlab benchmark](https://huggingface.co/datasets/Cleanlab/insurance-claims-extraction), using a shared prompt and JSON schema on an RTX 6000 Ada. GPT-4o responses were reused from the completed API baseline. The original RTX 4090 experiment remains documented below.
+The final comparison used 50 first-notice narratives from a separately sourced synthetic dataset, frozen before these model runs. All three conditions used the shared prompt and schema. The two Qwen conditions ran on the same RTX A6000 GPU class.
+
+| Model | Field F1 | 95% bootstrap interval | Schema compliance | Mean latency per claim |
+| --- | ---: | --- | ---: | ---: |
+| GPT-4o, zero-shot | 86.10% | 83.74–88.37% | 100% | 2.84 s |
+| Base Qwen2.5-7B-Instruct | 55.40% | 52.01–58.79% | 96% | 7.88 s |
+| Revised-data QLoRA Qwen | 68.32% | 65.66–70.76% | 98% | 13.51 s |
+
+The adapter gained **12.92 field-F1 points** over base Qwen, with a claim-paired 95% interval of **+9.61 to +16.11 points**. GPT-4o remained more accurate. The 50 references were source-assisted and assistant-reviewed, with no independent human reviewer; the set is synthetic, not real claims. See the [final evaluation report](reports/final_eval/README.md), [15-narrative error review](reports/final_eval/error_review.md), [raw results and metrics](reports/final_eval/results.json), [written report](Final%20Report.pdf), and [slides and video](reports/final_presentation/).
+
+### Earlier 30-claim development comparison
+
+The earlier experiment evaluated base and revised-data QLoRA Qwen on the same frozen 30-claim [Cleanlab benchmark](https://huggingface.co/datasets/Cleanlab/insurance-claims-extraction), using an RTX 6000 Ada. GPT-4o responses were reused from the completed API baseline. Those claims informed revised training-data design, so their scores are development results.
 
 | Model | Field F1 | 95% bootstrap interval | JSON parsing | Schema compliance | Mean latency per claim |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -14,7 +26,7 @@ The latest experiment evaluated base and revised-data QLoRA Qwen on the same fro
 | Qwen2.5-7B-Instruct, zero-shot | 84.39% | 81.10–87.36% | 100% | 90% | 7.74 s |
 | Qwen2.5-7B-Instruct, revised-data QLoRA | 86.31% | 82.77–89.54% | 100% | 96.67% | 13.20 s |
 
-The revised adapter gained **1.92 field F1 points** over the same-run base model. A paired claim bootstrap gives a 95% interval of **−0.26 to +4.20 points**, so the gain is uncertain. Inference took approximately 1.71 times as long. GPT-4o had the highest observed F1. The 30 benchmark claims informed the revised data design, so a fresh independent test is needed for a stronger generalization claim.
+The revised adapter gained **1.92 field F1 points** over the same-run base model. A paired claim bootstrap gives a 95% interval of **−0.26 to +4.20 points**, so the gain was uncertain on those development claims. Inference took approximately 1.71 times as long. GPT-4o had the highest observed F1.
 
 The revised run trained on **1,000 synthetic examples**, validated on **200 separate synthetic examples**, and completed **250 optimizer steps over two epochs**. The training loop took **93.8 minutes** on an RTX 6000 Ada. Checkpoint 75 was selected by synthetic validation loss, not benchmark performance.
 
@@ -43,9 +55,9 @@ python3 scripts/audit_experiment.py
 
 ## What the result means
 
-The project has an auditable three-model development comparison. The revised adapter improved observed field F1 and schema compliance over the same-run base Qwen, but its paired F1 interval includes zero. Producing schema-conforming JSON and extracting correct facts remain separate outcomes: the adapted model made fewer total field mismatches but no complete claim exactly matched the reference, compared with three exact claims for base Qwen.
+The project now has an auditable three-model comparison on both the original 30 development claims and the separately sourced 50-claim synthetic set. The revised adapter improved field F1 on the 50 claims, but GPT-4o remained more accurate and adapted Qwen was slower. Producing schema-conforming JSON and extracting correct facts remain separate outcomes: neither Qwen condition exactly matched a complete 50-claim reference, despite 96–98% schema compliance.
 
-The first synthetic corpus used narrow templates; the revised corpus broadened layouts and fact expressions. The revised adapter's validation still shares some sentence templates with training, and the 30-claim benchmark informed data design. The existing result cannot establish generalization to real claims or prove that the data revision caused the observed gain.
+The first synthetic corpus used narrow templates; the revised corpus broadened layouts and fact expressions. The revised adapter's validation still shares some sentence templates with training. The 50 final references were source-assisted and have no independent human reviewer. The results do not establish generalization to real claims or prove which data revision caused the gain.
 
 ## Repository layout
 
@@ -129,10 +141,16 @@ PYTHONPATH=scripts python3 -m unittest discover -s tests -v
 
 The suite checks schema handling, scoring, provenance, synthetic splits, checkpoint compatibility, and completion-loss equivalence. Numerical completion-loss tests require PyTorch and Transformers; they are skipped when these packages are absent. Full GPU training is validated by the preserved completed run, not by local CPU tests.
 
-## Final evaluation in progress
+## Reproduce the final evaluation
 
-The [final plan](final_to.md), [protocol](docs/final_protocol.md), and [runbook](docs/final_runbook.md) describe the next evaluation. An external Apache-2.0 synthetic source has supplied **50 unlabeled first-notice narratives** in `artifacts/final_eval/candidates.json`. The first automated audit found no exact or high 5-word-overlap matches with the original benchmark or either training corpus. These are **annotation candidates**, not a completed independent benchmark or new model result. They require narrative-grounded labels and review before the three models can be run on them.
+The [protocol](docs/final_protocol.md), [runbook](docs/final_runbook.md), and [final evaluation folder](reports/final_eval/README.md) document the frozen dataset, assistant-reviewed labels, complete raw responses, scoring, error review, and modeled cost. The automated overlap audit found no exact or flagged near-duplicate matches against this project's training files or original benchmark; it cannot assess inaccessible model pretraining corpora.
 
-The next order of work is: review and freeze labels, run all three conditions on the frozen set, analyze paired accuracy and errors, update cost and latency accounting, then publish the report and code demonstration. The old 30-claim scores and raw outputs remain the development checkpoint.
+From the repository root, install `requirements.txt` and regenerate the final scores without API or GPU calls:
 
-See [final evaluation status](reports/final_eval/README.md) for the current gates. The configured OpenAI API account returned insufficient credits on an optional annotation-draft call; no final-set API inference was attempted. Qwen inference requires a CUDA machine, as in the completed experiments.
+```bash
+python3 scripts/run_eval.py --dataset artifacts/final_eval/frozen/dataset.json --run-dir reports/final_eval --include-finetuned
+python3 scripts/analyze_v2_pair.py --dataset artifacts/final_eval/frozen/dataset.json --run-dir reports/final_eval
+python3 scripts/analyze_final_label_sensitivity.py
+```
+
+The [final written report](Final%20Report.pdf), [slides](reports/final_presentation/Final%20Presentation.pdf), and [narrated video](reports/final_presentation/Final%20Presentation.mp4) summarize the work. The video is 6 minutes 36 seconds long. The large adapter archive remains local and is not part of this Git repository.

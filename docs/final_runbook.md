@@ -1,6 +1,6 @@
 # Final evaluation runbook
 
-This is the execution checklist for [the final protocol](final_protocol.md). As of December 5, 2026, the 50 external narratives have source-assisted, assistant-reviewed reference answers frozen at content hash `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. No final-set model score exists yet. There was no independent human label reviewer.
+This is the execution checklist for [the final protocol](final_protocol.md). The 50 external narratives have source-assisted, assistant-reviewed reference answers frozen at content hash `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. As of December 7, 2026, all three complete raw runs and regenerated scores are saved locally. The prespecified narrative-grounded error review and final presentation updates remain outstanding. There was no independent human label reviewer.
 
 ## Source and annotation
 

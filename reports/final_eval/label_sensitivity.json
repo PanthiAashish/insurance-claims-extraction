@@ -1,0 +1,57 @@
+{
+  "status": "post hoc sensitivity; frozen primary labels and scores unchanged",
+  "corrections": [
+    {
+      "example_index": 18,
+      "field": "policy_details.policyholder_name",
+      "alternate_value": "SYN-Given-16 SYN-Family-94"
+    },
+    {
+      "example_index": 33,
+      "field": "policy_details.policyholder_name",
+      "alternate_value": "SYN-Given-16 SYN-Family-94"
+    }
+  ],
+  "primary_field_f1": {
+    "gpt4o": 0.861,
+    "qwen": 0.554,
+    "qwen_finetuned": 0.6832
+  },
+  "alternate_field_f1": {
+    "gpt4o": 0.8639,
+    "qwen": 0.5567,
+    "qwen_finetuned": 0.686
+  },
+  "primary_paired_gain_points": 12.92,
+  "alternate_paired": {
+    "n_claims": 50,
+    "base": {
+      "field_f1": 0.5567,
+      "exact_claims": 0,
+      "mismatch_types": {
+        "hallucinated": 324,
+        "wrong_value": 57,
+        "missed": 27
+      }
+    },
+    "adapted": {
+      "field_f1": 0.686,
+      "exact_claims": 0,
+      "mismatch_types": {
+        "hallucinated": 239,
+        "wrong_value": 21,
+        "missed": 23
+      }
+    },
+    "gain_percentage_points": 12.93,
+    "paired_bootstrap": {
+      "replicates": 10000,
+      "seed": 43,
+      "interval_95_percentage_points": [
+        9.61,
+        16.11
+      ],
+      "fraction_nonpositive": 0.0
+    }
+  }
+}

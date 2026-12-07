@@ -1,0 +1,31 @@
+{
+  "n_claims": 50,
+  "base": {
+    "field_f1": 0.554,
+    "exact_claims": 0,
+    "mismatch_types": {
+      "hallucinated": 326,
+      "wrong_value": 57,
+      "missed": 27
+    }
+  },
+  "adapted": {
+    "field_f1": 0.6832,
+    "exact_claims": 0,
+    "mismatch_types": {
+      "hallucinated": 241,
+      "wrong_value": 21,
+      "missed": 23
+    }
+  },
+  "gain_percentage_points": 12.92,
+  "paired_bootstrap": {
+    "replicates": 10000,
+    "seed": 43,
+    "interval_95_percentage_points": [
+      9.61,
+      16.11
+    ],
+    "fraction_nonpositive": 0.0
+  }
+}

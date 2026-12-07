@@ -1,6 +1,6 @@
 # Final independent evaluation protocol
 
-**Status: dataset frozen before final-set model inference on December 5, 2026.** The 50 reference answers were drafted with source structured fields, checked against literal evidence in each first-notice narrative, and given a separate assistant QA pass. There was no independent human label reviewer. The frozen dataset content SHA-256 is `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. No new model scores exist yet; results from these labels must disclose their source-assisted provenance and review limit.
+**Status: dataset frozen before final-set model inference on December 5, 2026; all three model runs completed December 7, 2026.** The 50 reference answers were drafted with source structured fields, checked against literal evidence in each first-notice narrative, and given a separate assistant QA pass. There was no independent human label reviewer. The frozen dataset content SHA-256 is `5d78ac9068535d41ecfbcf69183483f55405f43832fedf5a78794e5d4b3c1915`. Raw outputs and regenerated scores are in `reports/final_eval/`; results from these labels must disclose their source-assisted provenance and review limit. The prespecified narrative-grounded error review is pending.
 
 ## Research question and fixed conditions
 

@@ -1,0 +1,44 @@
+{
+  "basis": "USD per 1,000 sequential claims of the same measured final-set mix",
+  "api_rates_usd_per_million_tokens": {
+    "uncached_input": 2.5,
+    "cached_input": 1.25,
+    "output": 10.0
+  },
+  "api_rate_checked_date": "2026-12-07",
+  "api_token_totals": {
+    "prompt": 137330,
+    "cached_prompt": 86912,
+    "completion": 11245
+  },
+  "gpu_hourly_usd": 0.69,
+  "gpu_rate_source": "Runpod RTX A6000 GPU offer during deployment on 2026-12-07 and https://www.runpod.io/articles/guides/ai-server-cost; excludes separately billed container disk",
+  "inference": {
+    "gpt4o": {
+      "claims": 50,
+      "measured_inference_seconds": 141.838,
+      "modeled_inference_usd": 0.347135,
+      "modeled_usd_per_1000_sequential_claims": 6.9427
+    },
+    "qwen": {
+      "claims": 50,
+      "measured_inference_seconds": 394.208,
+      "modeled_inference_usd": 0.075557,
+      "modeled_usd_per_1000_sequential_claims": 1.5111
+    },
+    "qwen_finetuned": {
+      "claims": 50,
+      "measured_inference_seconds": 675.436,
+      "modeled_inference_usd": 0.129459,
+      "modeled_usd_per_1000_sequential_claims": 2.5892
+    }
+  },
+  "training_cost": "Report separately from the adapter training record and actual bill, if available.",
+  "limitations": [
+    "Modeled costs are not invoices.",
+    "GPU estimates use measured generation time and omit model loading, setup, idle storage, transfers and failed attempts.",
+    "API estimates use saved successful-response tokens and omit unrecorded failed requests or retries.",
+    "API request wall time includes network effects; GPU generation time excludes model loading.",
+    "Per-1000 values are serial extrapolations, not measured 1000-claim throughput."
+  ]
+}
