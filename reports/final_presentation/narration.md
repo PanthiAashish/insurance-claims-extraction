@@ -2,7 +2,7 @@
 
 This is a first-person script for the **10-slide deck**. At a normal speaking pace, with short pauses on the code and results slides, the recording should take about **7–8 minutes**. The assignment requires a 5–10 minute recording.
 
-**Recording cues (not spoken):** Keep the slides visible. Slides 4 and 5 show large code samples; point to each line as you explain it. Both slides have a clickable link to the complete file on GitHub. On slide 6, point to the claim text and saved JSON values. Record a new video with this deck; the older MP4 has the earlier slides.
+**Recording cues (not spoken):** Keep the PowerPoint visible. On slide 4, point to each part of the training code, then click the full GitHub URL to show `train_qwen.py`. Return to the deck. On slide 5, do the same for `run_eval.py`. On slide 6, point to the claim text and saved JSON values. You can click the smaller source links there if you have time. Record the video yourself using this deck.
 
 ## Slide 1
 
@@ -18,11 +18,11 @@ I built a full path from claim text to a score. The schema lists the fields each
 
 ## Slide 4
 
-Here is the actual training code, shown large enough to read. The minus one hundred values cover the prompt. This tells the training system to ignore the prompt when it measures error. The model still reads the claim, but the part it learns to write is the JSON answer. I trained a small adapter on Qwen rather than changing every model weight. I chose the saved checkpoint using validation loss. The blue link opens the complete training file on GitHub.
+This is the training code in my GitHub repository. The first part makes a list of minus one hundred values, one for each prompt token. Those values tell the training system not to count the prompt as an answer. The second part keeps the tokens after the prompt. Those are the JSON answer the model should learn to write. So Qwen still reads the whole claim, but the training score focuses on its answer. I trained a small adapter on Qwen and chose the checkpoint using validation loss. The full GitHub URL is printed on the slide. I can click it now and show the exact source file.
 
 ## Slide 5
 
-This is the actual evaluation code. First, it reads the raw answer saved for each claim. The validate-output function checks whether the answer is valid JSON in the expected structure. Next, score-example compares each extracted field with the reference field. The same code scores all three models. It also means I can check the final numbers again from saved files without running the models again. The blue link opens this evaluation file on GitHub.
+This is the evaluation code. The first line reads each saved raw answer. The validate-output function checks that the answer is JSON and follows the required fields. The second code block compares the model's fields with the frozen reference answer. A wrong value counts as a missed correct value and an extra wrong value. All three models use this same scoring code. Since the answers are saved, I can calculate the scores again without calling any model. The full GitHub URL is shown at the bottom, and I can click it to show the exact evaluation file.
 
 ## Slide 6
 
