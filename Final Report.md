@@ -3,6 +3,7 @@
 **Student:** Aashish Panthi  
 **Instructor:** Ning Zhang  
 **Repository:** https://github.com/PanthiAashish/insurance-claims-extraction  
+**Presentation video:** [Watch on YouTube (8:47)](https://www.youtube.com/watch?v=GVrUZj3qDgg)
 
 ## Abstract
 
