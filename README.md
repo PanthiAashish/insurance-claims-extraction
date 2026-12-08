@@ -153,4 +153,4 @@ python3 scripts/analyze_v2_pair.py --dataset artifacts/final_eval/frozen/dataset
 python3 scripts/analyze_final_label_sensitivity.py
 ```
 
-The [final written report](Final%20Report.pdf), [slides](reports/final_presentation/Final%20Presentation.pdf), and [narrated video](reports/final_presentation/Final%20Presentation.mp4) summarize the work. The video is 6 minutes 36 seconds long. The large adapter archive remains local and is not part of this Git repository.
+The [final written report](Final%20Report.pdf), [slides](reports/final_presentation/Final%20Presentation.pdf), and [narrated video](reports/final_presentation/Final%20Presentation.mp4) summarize the work. The video is 6 minutes 39 seconds long. The large adapter archive remains local and is not part of this Git repository.

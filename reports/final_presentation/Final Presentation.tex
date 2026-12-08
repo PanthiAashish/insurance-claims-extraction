@@ -115,10 +115,10 @@ Revised QLoRA Qwen & 68.32\% & 98\% & 13.51\\
 
 \begin{frame}{Conclusion and future work}
   \begin{itemize}\setlength\itemsep{0.36cm}
-    \item The pipeline, two QLoRA experiments, and the 50-claim three-model test are complete.
-    \item Adaptation improved Qwen accuracy on the new synthetic source, but inference was \textbf{1.71$\times$ slower}; GPT-4o remained more accurate.
-    \item Next: independent human label review, then evaluation on de-identified real claims.
-    \item Test object-detail training changes on separate development data; keep costs and actual billing distinct.
+    \item The extraction pipeline, two QLoRA experiments, and the 50-claim three-model test are complete and reproducible.
+    \item Adapted Qwen gained \textbf{12.92 F1 points} over base Qwen; GPT-4o led overall.
+    \item Extend the workflow to vehicle and contents claims; study training-data size and document variety.
+    \item Release the verified adapter, build an interactive demo, and evaluate expert-labeled real notices.
   \end{itemize}
   \vspace{0.1cm}
   {\small github.com/PanthiAashish/insurance-claims-extraction}

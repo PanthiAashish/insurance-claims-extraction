@@ -62,6 +62,8 @@ def build() -> None:
             if token.tag == "h1":
                 body.append(r"\begin{center}{\LARGE\bfseries " + content + r"}\end{center}")
             else:
+                if content == "6. Future work":
+                    body.append(r"\clearpage")
                 command = {"h2": "section*", "h3": "subsection*"}[token.tag]
                 body.append("\\" + command + "{" + content + "}")
             i += 3
