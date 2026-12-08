@@ -54,55 +54,44 @@
   \smallsource{Open code: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/claims_schema.py}{\texttt{claims\_schema.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/train_qwen.py}{\texttt{train\_qwen.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/extraction_utils.py}{\texttt{extraction\_utils.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}}.}
 \end{frame}
 
-\begin{frame}[fragile]{How the experiment works}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\textbf{Training}\par\vspace{0.15cm}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{frame}[fragile]{Actual code: training Qwen}
+\textbf{The code masks the prompt and trains on the answer.}\par\vspace{0.35cm}
+\begin{lstlisting}[basicstyle=\ttfamily\normalsize]
 "labels": [-100] * len(prompt_ids)
-          + input_ids[
-              len(prompt_ids):]
+          + input_ids[len(prompt_ids):],
 \end{lstlisting}
-Only the answer completion contributes to loss. The best checkpoint is selected by synthetic validation loss.
-\end{column}
-\begin{column}{0.48\textwidth}
-\textbf{Evaluation}\par\vspace{0.15cm}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+\vspace{0.30cm}
+\begin{itemize}\setlength\itemsep{0.25cm}
+  \item \texttt{-100} means the prompt tokens do not add to training loss.
+  \item The JSON answer tokens remain as the training target.
+  \item The checkpoint was selected using validation loss.
+\end{itemize}
+\vspace{0.25cm}
+{\color{blue}\large\href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/train_qwen.py}{Open the full training code on GitHub: \texttt{scripts/train\_qwen.py}}}
+\end{frame}
+
+\begin{frame}[fragile]{Actual code: evaluating saved answers}
+\textbf{First, check each saved raw response.}\par\vspace{0.12cm}
+\begin{lstlisting}[basicstyle=\ttfamily\small]
 checks = [validate_output(
     row["raw_output"]) for row in results]
+\end{lstlisting}
+\vspace{0.12cm}
+\textbf{Then, compare the extracted fields with the reference.}\par\vspace{0.12cm}
+\begin{lstlisting}[basicstyle=\ttfamily\small]
 scores = [score_example(pred, truth)
     for pred, truth in
     zip(predictions, truths)]
 \end{lstlisting}
-The evaluator parses each raw response again. A wrong non-null value adds one false positive and one false negative.
-\end{column}
-\end{columns}
-\smallsource{Open code: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/train_qwen.py}{\texttt{train\_qwen.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/run_eval.py}{\texttt{run\_eval.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}}.}
+\vspace{0.10cm}
+{\color{blue}\large\href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/run_eval.py}{Open the full evaluation code on GitHub: \texttt{scripts/run\_eval.py}}}
 \end{frame}
 
 \begin{frame}[fragile]{One claim through the evaluation code}
 \textbf{Claim 47: vandalism at 102 SYN-Street-102}\par\vspace{0.12cm}
-Narrative states policy \texttt{PZ-PBI-500000100}; no damage amount is given.
-\vspace{0.08cm}
-\begin{columns}[T]
-\begin{column}{0.49\textwidth}
-\textbf{How the scorer handles these fields}\par\vspace{0.10cm}
-\begin{lstlisting}[basicstyle=\ttfamily\tiny,breaklines=true]
-elif t is None and p is not None:
-    fp += 1
-elif t is not None and p is None:
-    fn += 1
-elif p == t:
-    tp += 1
-else:
-    fn += 1
-    fp += 1
-\end{lstlisting}
-{\small An invented amount is one false positive; a wrong policy is one false positive plus one false negative.}
-\end{column}
-\begin{column}{0.49\textwidth}
+Narrative states policy \texttt{PZ-PBI-500000100}; no damage amount is given.\par\vspace{0.12cm}
 \textbf{Two fields from saved JSON}\par\vspace{0.10cm}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{lstlisting}[basicstyle=\ttfamily\small]
 reference:
   policy = PZ-PBI-500000100
   amount = null
@@ -113,10 +102,8 @@ adapted Qwen:
   policy = PZ-PBI-500000100
   amount = null
 \end{lstlisting}
-{\small Adapted output matches both reference fields.}
-\end{column}
-\end{columns}
-\smallsource{Open source: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_results.json}{\texttt{base Qwen JSON}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_finetuned_results.json}{\texttt{adapted Qwen JSON}}. Claim index 46.}
+{\small The wrong policy counts as a missed correct value and an extra wrong value. The invented amount is another extra value.}
+\smallsource{Open source: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{scoring code}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_results.json}{\texttt{base Qwen JSON}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_finetuned_results.json}{\texttt{adapted Qwen JSON}}. Claim index 46.}
 \end{frame}
 
 \begin{frame}{Final results on 50 synthetic claims}
