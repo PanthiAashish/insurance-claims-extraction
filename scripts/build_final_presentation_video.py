@@ -38,8 +38,8 @@ def main():
     if args.output.exists():
         raise ValueError('Output video exists; preserve it and choose a new path.')
     narration = sections(SCRIPT.read_text())
-    if len(narration) != 8 or any(not part for part in narration):
-        raise ValueError('Expected eight nonempty narration sections.')
+    if len(narration) != 9 or any(not part for part in narration):
+        raise ValueError('Expected nine nonempty narration sections.')
     with tempfile.TemporaryDirectory(prefix='claims-final-video-', dir='/private/tmp') as temp:
         work = Path(temp)
         run('swift', str(ROOT / 'scripts/render_pdf_pages.swift'), str(DECK), str(work))

@@ -10,6 +10,8 @@ All three model runs completed on December 7, 2026, using the frozen dataset con
 
 The adapted-minus-base gain is 12.92 field-F1 points, with a 10,000-resample claim-paired 95% interval of +9.61 to +16.11 points. Qwen timings are measured on the same RTX A6000 GPU class; GPT-4o timing includes API transport. The [15-narrative review](error_review.md) describes model mistakes and label/scoring ambiguities. A separate [post hoc two-label sensitivity](label_sensitivity.json) leaves the frozen primary scores unchanged.
 
+The [modeling decision memo](modeling_decision.md) records the next controlled experiment and explains why the completed V2 adapter remains the project's reported checkpoint.
+
 ## Completed locally
 
 - Selected 50 first-notice narratives from the pinned, Apache-2.0 [GNOTHEIA v2 dataset](https://huggingface.co/datasets/gratex/GNOTHEIA-synthetic-insurance-dataset-v2), restricted to 10 building-policy cases in each of five event categories. Selection and source SHA-256 are in `artifacts/final_eval/candidates.json`.

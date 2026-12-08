@@ -59,22 +59,59 @@
 \begin{column}{0.48\textwidth}
 \textbf{Training}\par\vspace{0.15cm}
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
-labels = [-100] * len(prompt_ids) \
-       + input_ids[len(prompt_ids):]
+"labels": [-100] * len(prompt_ids)
+          + input_ids[len(prompt_ids):]
 \end{lstlisting}
 Only the answer completion contributes to loss. The best checkpoint is selected by synthetic validation loss.
 \end{column}
 \begin{column}{0.48\textwidth}
 \textbf{Evaluation}\par\vspace{0.15cm}
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
-prediction = validate_output(raw)
-score = score_example(
-    prediction, reference)
+checks = [validate_output(
+    row["raw_output"]) for row in results]
+scores = [score_example(pred, truth)
+    for pred, truth in
+    zip(predictions, truths)]
 \end{lstlisting}
 The evaluator parses each raw response again. A wrong non-null value adds one false positive and one false negative.
 \end{column}
 \end{columns}
 \smallsource{Code: scripts/train\_qwen.py, extraction\_utils.py, score\_utils.py.}
+\end{frame}
+
+\begin{frame}[fragile]{One claim through the evaluation code}
+\textbf{Claim 47: vandalism at 102 SYN-Street-102}\par\vspace{0.12cm}
+Narrative states policy \texttt{PZ-PBI-500000100}; no damage amount is given.
+\vspace{0.20cm}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Saved response to score}\par\vspace{0.10cm}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+checks = [validate_output(
+    row["raw_output"]) for row in results]
+scores = [score_example(pred, truth)
+    for pred, truth in
+    zip(predictions, truths)]
+\end{lstlisting}
+The scorer records an unsupported amount as one false positive; a wrong policy number adds one false positive and one false negative.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Two fields from saved JSON}\par\vspace{0.10cm}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
+reference:
+  policy = PZ-PBI-500000100
+  amount = null
+base Qwen:
+  policy = POL-000000001
+  amount = 15000
+adapted Qwen:
+  policy = PZ-PBI-500000100
+  amount = null
+\end{lstlisting}
+{\small Adapted output matches both reference fields.}
+\end{column}
+\end{columns}
+\smallsource{Source: frozen claim index 46; reports/final\_eval/*\_results.json; scripts/run\_eval.py and score\_utils.py.}
 \end{frame}
 
 \begin{frame}{Final results on 50 synthetic claims}
