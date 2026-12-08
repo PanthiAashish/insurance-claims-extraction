@@ -14,7 +14,7 @@ The final comparison used 50 first-notice narratives from a separately sourced s
 | Base Qwen2.5-7B-Instruct | 55.40% | 52.01–58.79% | 96% | 7.88 s |
 | Revised-data QLoRA Qwen | 68.32% | 65.66–70.76% | 98% | 13.51 s |
 
-The adapter gained **12.92 field-F1 points** over base Qwen, with a claim-paired 95% interval of **+9.61 to +16.11 points**. GPT-4o remained more accurate. The 50 references were source-assisted and assistant-reviewed, with no independent human reviewer; the set is synthetic, not real claims. See the [final evaluation report](reports/final_eval/README.md), [15-narrative error review](reports/final_eval/error_review.md), [raw results and metrics](reports/final_eval/results.json), [written report](Final%20Report.pdf), [slides](reports/final_presentation/Final%20Presentation.pdf), and [speaker script](reports/final_presentation/narration.md).
+The adapter gained **12.92 field-F1 points** over base Qwen, with a claim-paired 95% interval of **+9.61 to +16.11 points**. GPT-4o remained more accurate. The 50 references were source-assisted and assistant-reviewed, with no independent human reviewer; the set is synthetic, not real claims. See the [final evaluation report](reports/final_eval/README.md), [15-narrative error review](reports/final_eval/error_review.md), [raw results and metrics](reports/final_eval/results.json), [written report](Final%20Report.pdf), [PowerPoint slides](reports/final_presentation/Final%20Presentation.pptx), and [speaker script](reports/final_presentation/narration.md).
 
 ### Earlier 30-claim development comparison
 
@@ -153,4 +153,4 @@ python3 scripts/analyze_v2_pair.py --dataset artifacts/final_eval/frozen/dataset
 python3 scripts/analyze_final_label_sensitivity.py
 ```
 
-The [final written report](Final%20Report.pdf), [9-slide deck](reports/final_presentation/Final%20Presentation.pdf), and [first-person narration script](reports/final_presentation/narration.md) summarize the work. The student plans to record the updated presentation personally. The older computer-narrated MP4 in this folder predates the new code walkthrough and should not be used as the final submission. The large adapter archive remains local and is not part of this Git repository.
+The [final written report](Final%20Report.pdf), [10-slide PowerPoint deck](reports/final_presentation/Final%20Presentation.pptx), and [first-person narration script](reports/final_presentation/narration.md) summarize the work. The PowerPoint deck links to the GitHub training, evaluation, scoring, and saved-response files. The student plans to record the presentation personally. The large adapter archive remains local and is not part of this Git repository.
