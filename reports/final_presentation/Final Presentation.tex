@@ -29,7 +29,7 @@
   {\large Aashish Panthi}\par
   {\normalsize Final project presentation}\par
   \vfill
-  {\small github.com/PanthiAashish/insurance-claims-extraction}
+  {\small \href{https://github.com/PanthiAashish/insurance-claims-extraction}{github.com/PanthiAashish/insurance-claims-extraction}}
 \end{frame}
 
 \begin{frame}{The question and original plan}
@@ -51,7 +51,7 @@
   \end{enumerate}
   \vspace{0.15cm}
   {\color{graytext}Pipeline: narrative $\rightarrow$ model JSON $\rightarrow$ validation $\rightarrow$ field score}
-  \smallsource{Code: scripts/claims\_schema.py, train\_qwen.py, extraction\_utils.py, score\_utils.py.}
+  \smallsource{Open code: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/claims_schema.py}{\texttt{claims\_schema.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/train_qwen.py}{\texttt{train\_qwen.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/extraction_utils.py}{\texttt{extraction\_utils.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}}.}
 \end{frame}
 
 \begin{frame}[fragile]{How the experiment works}
@@ -60,7 +60,8 @@
 \textbf{Training}\par\vspace{0.15cm}
 \begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
 "labels": [-100] * len(prompt_ids)
-          + input_ids[len(prompt_ids):]
+          + input_ids[
+              len(prompt_ids):]
 \end{lstlisting}
 Only the answer completion contributes to loss. The best checkpoint is selected by synthetic validation loss.
 \end{column}
@@ -76,24 +77,28 @@ scores = [score_example(pred, truth)
 The evaluator parses each raw response again. A wrong non-null value adds one false positive and one false negative.
 \end{column}
 \end{columns}
-\smallsource{Code: scripts/train\_qwen.py, extraction\_utils.py, score\_utils.py.}
+\smallsource{Open code: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/train_qwen.py}{\texttt{train\_qwen.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/run_eval.py}{\texttt{run\_eval.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}}.}
 \end{frame}
 
 \begin{frame}[fragile]{One claim through the evaluation code}
 \textbf{Claim 47: vandalism at 102 SYN-Street-102}\par\vspace{0.12cm}
 Narrative states policy \texttt{PZ-PBI-500000100}; no damage amount is given.
-\vspace{0.20cm}
+\vspace{0.08cm}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
-\textbf{Saved response to score}\par\vspace{0.10cm}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,breaklines=true]
-checks = [validate_output(
-    row["raw_output"]) for row in results]
-scores = [score_example(pred, truth)
-    for pred, truth in
-    zip(predictions, truths)]
+\textbf{How the scorer handles these fields}\par\vspace{0.10cm}
+\begin{lstlisting}[basicstyle=\ttfamily\tiny,breaklines=true]
+elif t is None and p is not None:
+    fp += 1
+elif t is not None and p is None:
+    fn += 1
+elif p == t:
+    tp += 1
+else:
+    fn += 1
+    fp += 1
 \end{lstlisting}
-The scorer records an unsupported amount as one false positive; a wrong policy number adds one false positive and one false negative.
+{\small An invented amount is one false positive; a wrong policy is one false positive plus one false negative.}
 \end{column}
 \begin{column}{0.49\textwidth}
 \textbf{Two fields from saved JSON}\par\vspace{0.10cm}
@@ -111,7 +116,7 @@ adapted Qwen:
 {\small Adapted output matches both reference fields.}
 \end{column}
 \end{columns}
-\smallsource{Source: frozen claim index 46; reports/final\_eval/*\_results.json; scripts/run\_eval.py and score\_utils.py.}
+\smallsource{Open source: \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/scripts/score_utils.py}{\texttt{score\_utils.py}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_results.json}{\texttt{base Qwen JSON}} \quad \href{https://github.com/PanthiAashish/insurance-claims-extraction/blob/main/reports/final_eval/qwen_finetuned_results.json}{\texttt{adapted Qwen JSON}}. Claim index 46.}
 \end{frame}
 
 \begin{frame}{Final results on 50 synthetic claims}
@@ -158,7 +163,7 @@ Revised QLoRA Qwen & 68.32\% & 98\% & 13.51\\
     \item Release the verified adapter, build an interactive demo, and evaluate expert-labeled real notices.
   \end{itemize}
   \vspace{0.1cm}
-  {\small github.com/PanthiAashish/insurance-claims-extraction}
+  {\small \href{https://github.com/PanthiAashish/insurance-claims-extraction}{github.com/PanthiAashish/insurance-claims-extraction}}
 \end{frame}
 
 \end{document}
